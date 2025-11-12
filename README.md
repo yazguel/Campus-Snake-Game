@@ -28,10 +28,19 @@ Realisierung des webbasierten Spiels Snake. Das Projekt fokussiert sich auf die 
 * Einem geeigneten Canvas-Framework
 * Dem MVC-Pattern
 
-## Projektphasen & Meilensteine
+## Projektphasen
 
 * **Phase 1:** Einarbeiten in die Grundlagen von HTML Canvas (Deadline: 13.10.2025)
 * **Phase 2:** Gemeinsame Vorbereitung (Deadline: 27.10.2025)
 * **Phase 3:** Umsetzung (Deadline: 12.01.2026)
 * **Abgabe Dokumentation:** 05.01.2026
 * **Prüfung (Referat):** 13.01.2026
+
+## Meilensteine
+
+* **Meilenstein 1** - Projektstruktur & Grundlogik
+* **Meilenstein 2** - Spielobjekte & Darstellung
+* **Meilenstein 3** - Usability & Erweiterungen
+* **Meilenstein 4** - Tests & Fehlerbehebung
+* **Meilenstein 5** - Abschluss
+
