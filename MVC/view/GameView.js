@@ -11,6 +11,10 @@ export class GameView {
         const { ctx, model, cellSize } = this;
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
+        ctx.fillStyle = 'yellow';
+        ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+
         // Snake
         ctx.fillStyle = 'lime';
         for (const part of model.snake) {
@@ -20,9 +24,6 @@ export class GameView {
         // Essen
         ctx.fillStyle = 'red';
         ctx.fillRect(model.food.x * cellSize, model.food.y * cellSize, cellSize - 1, cellSize - 1);
-
-        ctx.fillStyle = 'yellow';
-        ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     }
 }
