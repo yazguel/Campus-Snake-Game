@@ -7,4 +7,5 @@ const model = new GameModel();
 const view = new GameView(canvas, model);
 const controller = new GameController(model, view);
 
+// Startet den Controller
 controller.start();
