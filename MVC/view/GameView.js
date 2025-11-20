@@ -17,15 +17,16 @@ export class GameView {
         ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
 
-        // Schlange (Snake)
+        // Schlange
         ctx.fillStyle = 'lime';
-        for (const part of model.snake) {
+        for (const part of model.snake.body) {
         ctx.fillRect(part.x * cellSize, part.y * cellSize, cellSize - 1, cellSize - 1);
         }
 
-        // Essen (Food)
+        // Essen
         ctx.fillStyle = 'red';
-        ctx.fillRect(model.food.x * cellSize, model.food.y * cellSize, cellSize - 1, cellSize - 1);
+        const foodPos = model.food.getPosition();
+        ctx.fillRect(foodPos.x * cellSize, foodPos.y * cellSize, cellSize - 1, cellSize - 1);
 
     }
 }
