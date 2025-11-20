@@ -15,7 +15,7 @@ export class Board {
     defineObstacles() {
         const obs = [];
 
-        // Funktion zum Hinzufügen eines rechteckigen Bereichs (Eingabe: 1-basiert)
+        // Funktion zum Hinzufügen eines rechteckigen Bereichs
         const addRect = (col1, row1, col2, row2) => {
             // Konvertierung von 1-basierten Koordinaten zu 0-basierten (x, y)
             const startX = Math.min(col1, col2) - 1;
@@ -29,34 +29,26 @@ export class Board {
                 }
             }
         };
-
-        // *************** HINDERNISSE: OBERE HÄLFTE ***************
         
-        // 1. Oberer Riegel: (1, 1) und (20, 3)
+        // Essensausgabe: (1, 1) und (20, 3)
         addRect(1, 1, 20, 3); 
 
-        // 2. Rechteck Mitte links oben: (3, 6) und (9, 9)
+        // Salatbar: (3, 6) und (9, 9)
         addRect(3, 6, 9, 9); 
         
-        // 3. Rechteck Mitte rechts oben: (16, 7) und (18, 13)
+        // Kasse: (16, 7) und (18, 13)
         addRect(16, 7, 18, 13);
         
-        // 4. Schmaler Riegel links (Mitte): (1, 11) und (6, 12)
+        // Theke: (1, 11) und (6, 12)
         addRect(1, 11, 6, 12); 
 
-        // *************** HINDERNISSE: UNTERE HÄLFTE ***************
-
-        // 5. Rechteck unten links: (3, 17) und (8, 20)
+        // Tisch links: (3, 17) und (8, 20)
         addRect(3, 17, 8, 20); 
         
-        // 6. Rechteck unten rechts: (11, 17) und (16, 20)
+        // Tisch rechts: (11, 17) und (16, 20)
         addRect(11, 17, 16, 20);
 
-        // 7. Einzelner Punkt (von früher): (14, 17) -> x=13, y=16
-        // Der Punkt liegt teilweise im Rechteck unten rechts, aber wir fügen ihn trotzdem hinzu.
-        obs.push({ x: 13, y: 16 });
-
-        // Füge eine logische Startposition für die Schlange hinzu (außerhalb aller Hindernisse)
+        // Startposition für Schlange (außerhalb aller Hindernisse)
         this.initialSnakeX = 10;
         this.initialSnakeY = 10; 
 
