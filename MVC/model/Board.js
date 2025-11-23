@@ -7,12 +7,12 @@ export class Board {
         this.rows = rows;
         this.cols = cols;
         // Speichert die Koordinaten aller unpassierbaren Objekte
-        this.obstacles = this.defineObstacles(); 
+        this.obstacles = this.defineObstacles('mensa'); 
         this.reset();
     }
 
     // Definiert die statischen Hindernisse basierend auf allen genannten Eckpunkten
-    defineObstacles() {
+    defineObstacles(hintergrund) {
         const obs = [];
 
         // Funktion zum Hinzufügen eines rechteckigen Bereichs
@@ -29,25 +29,37 @@ export class Board {
                 }
             }
         };
-        
-        // Essensausgabe: (1, 1) und (20, 3)
-        addRect(1, 1, 20, 3); 
 
-        // Salatbar: (3, 6) und (9, 9)
-        addRect(3, 6, 9, 9); 
-        
-        // Kasse: (16, 7) und (18, 13)
-        addRect(16, 7, 18, 13);
-        addRect(17, 14, 17, 14); // Stuhl
-        
-        // Theke: (1, 11) und (6, 12)
-        addRect(1, 11, 6, 12); 
+        const mensaRect = [
+            [1, 1, 20, 3],      // Essensausgabe: (1, 1) und (20, 3)
+            [3, 6, 9, 9],       // Salatbar: (3, 6) und (9, 9)
+            [16, 7, 18, 13],    // Kasse: (16, 7) und (18, 13)
+            [17, 14, 17, 14],   // Kassenstuhl
+            [1, 11, 6, 12],     // Theke: (1, 11) und (6, 12)
+            [3, 17, 6, 20],     // Tisch links: (3, 17) und (8, 20)
+            [11, 17, 18, 20]    // Tisch rechts: (11, 17) und (16, 20)
+        ]
 
-        // Tisch links: (3, 17) und (8, 20)
-        addRect(3, 17, 8, 20); 
+        const bibRect = [
+            [1, 1, 20, 2],      
+            [13, 4, 16, 9],     
+            [6, 9, 8, 11],      
+            [3, 10, 4, 12],    
+            [7, 13, 8, 14],   
+            [14, 14, 15, 15],  
+            [17, 13, 18, 15],  
+            [1, 18, 8, 20],     
+            [13, 18, 20, 20]    
+        ]
         
-        // Tisch rechts: (11, 17) und (16, 20)
-        addRect(11, 17, 16, 20);
+        let rectArray = mensaRect;
+        if (hintergrund === 'bib') {
+            rectArray = bibRect;
+        }
+
+        for (let x = 0; x < rectArray.length; x++) {  
+            addRect(rectArray[x][0], rectArray[x][1], rectArray[x][2], rectArray[x][3]);
+        }
 
         // Startposition für Schlange (außerhalb aller Hindernisse)
         this.initialSnakeX = 10;
