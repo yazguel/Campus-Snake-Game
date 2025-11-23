@@ -38,6 +38,7 @@ export class Board {
         
         // Kasse: (16, 7) und (18, 13)
         addRect(16, 7, 18, 13);
+        addRect(17, 14, 17, 14); // Stuhl
         
         // Theke: (1, 11) und (6, 12)
         addRect(1, 11, 6, 12); 
