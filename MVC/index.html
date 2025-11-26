@@ -2,21 +2,68 @@
 <html lang="de">
     <head>
         <meta charset="UTF-8" />
-        <title>Snake MVC</title>
+        <title>HSD Campus Snake</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/MVC/view/style.css">
         <style>
-            canvas { 
+            /* canvas { 
                 background: #222; 
                 display: block; 
                 margin: 20px auto; 
                 border: 2px solid #fff; 
-            }
+            } */
             html{
                 overflow: hidden;
             }
         </style>
     </head>
     <body>
-        <canvas id="gameCanvas" width="800" height="800"></canvas>
+        <div id="game-container">
+            <div id="main-menu" class="screen active ">
+                <img id="hsd-logo" src="/MVC/assets/titelbild/hsdlogo_pixel.png" alt="HSD Logo">
+                <h1>Campus Snake</h1>
+                <button id="start-button"><span class="play-icon">&#9654;</span> Start</button>
+                <!-- <p>Sammle Credits und überlebe!</p> -->
+                <button id="anleitung-button" class="menu-sub-button">Anleitung</button>
+                <button id="credits-button" class="menu-sub-button">Credits</button>
+            </div>
+            <div id="anleitung-screen" class="screen">
+
+            <h2>Anleitung</h2>
+            <p>Steuere die Schlange mit den Tasten: W,S,A,D</p>
+            
+            <button id="anleitung-back" class="back-button">← zurück zum Menü</button>
+        </div>
+
+        <div id="credits-screen" class="screen">
+            <h2>Credits</h2>
+            <p class="credits-list">
+                Levin Borgmeier<br>
+                Nilgün Kaya<br>
+                Yazgül Kaya<br>
+                Felix Nienhaus<br>
+                Nils Keller<br>
+                Anh Nguyen
+            </p>
+            <button id="credits-back" class="back-button">← zurück zum Menü</button>
+        </div>
+
+            <div id="level-select-menu" class="screen">
+                <h2>Level auswählen</h2>
+                <button class="level-button" data-level="1">Level 1</button>
+                <button class="level-button" data-level="2">Level 2</button>
+                <button class="level-button" data-level="3">Level 3</button>
+                <button id="back-button" class="back-button">← zurück zum Menü</button>
+            </div>
+            
+        <div id="game-screen" class="screen">
+                <!-- <button id="back-to-level-button" class="back-arrow-button" title="Zurück zur Level-Auswahl">
+                    &#x25C0; -->
+                </button>
+                <canvas id="gameCanvas" width="800" height="800"></canvas>
+        </div>
+
         <script type="module" src="main.js"></script>
+        <script type="module" src="/MVC/view/menue.js"></script>
     </body>
 </html>
