@@ -1,27 +1,183 @@
 export class GameView {
-    // Initialisierung mit Canvas und Model
     constructor(canvas, model) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
         this.model = model;
         this.cellSize = canvas.width / model.cols;
 
-        // Hintergrundbild laden
+        // Hintergrund
         this.backgroundImage = new Image();
-        this.backgroundImage.src = 'assets/mensa.png'; 
-        //Sicherstellen, dass das Bild geladen ist, bevor es gezeichnet wird
-        this.backgroundImage.onload = () => {
-            // Nach dem Laden einmal neu rendern, falls das Spiel schon läuft
-            this.render(); 
-        };
+        this.backgroundImage.src = 'assets/mensa.png';
+
+        // Köpfe in 4 Richtungen
+        this.snakeHeadRight = new Image();
+        this.snakeHeadRight.src = 'assets/snake/Snake-Head-rechts.png';
+
+        this.snakeHeadLeft = new Image();
+        this.snakeHeadLeft.src = 'assets/snake/Snake-Head-links.png';
+
+        this.snakeHeadUp = new Image();
+        this.snakeHeadUp.src = 'assets/snake/Snake-Head-Up.png';
+
+        this.snakeHeadDown = new Image();
+        this.snakeHeadDown.src = 'assets/snake/Snake-Head-down.png';
+
+        // Gerade Körperteile
+        this.bodyHorizontal = new Image();
+        this.bodyHorizontal.src = 'assets/snake/Snake-Body-horizontal.png';
+
+        this.bodyVertical = new Image();
+        this.bodyVertical.src = 'assets/snake/Snake-Body-vertikal.png';
+
+        // Knicke
+        this.bodyKnickTopLeft = new Image();
+        this.bodyKnickTopLeft.src = 'assets/snake/Snake-Body-Knick-top-links.png';
+
+        this.bodyKnickTopRight = new Image();
+        this.bodyKnickTopRight.src = 'assets/snake/Snake-Body-Knick-top-rechts.png';
+
+        this.bodyKnickBottomLeft = new Image();
+        this.bodyKnickBottomLeft.src = 'assets/snake/Snake-Body-Knick-bottom-links.png';
+
+        this.bodyKnickBottomRight = new Image();
+        this.bodyKnickBottomRight.src = 'assets/snake/Snake-Body-Knick-bottom-rechts.png';
+
+        // Tail in 4 Richtungen
+        this.tailUp = new Image();
+        this.tailUp.src = 'assets/snake/Snake-Body-Tail-down.png';
+
+        this.tailDown = new Image();
+        this.tailDown.src = 'assets/snake/Snake-Body-Tail-up.png';
+
+        this.tailLeft = new Image();
+        this.tailLeft.src = 'assets/snake/Snake-Body-Tail-links.png';
+
+        this.tailRight = new Image();
+        this.tailRight.src = 'assets/snake/Snake-Body-Tail-rechts.png';
+
+        // Food
+        this.foodImage = new Image();
+        this.foodImage.src = 'assets/snake/snake-futter.png';
+
+        const onImageLoad = () => this.render();
+        this.backgroundImage.onload = onImageLoad;
+        this.snakeHeadRight.onload = onImageLoad;
+        this.snakeHeadLeft.onload = onImageLoad;
+        this.snakeHeadUp.onload = onImageLoad;
+        this.snakeHeadDown.onload = onImageLoad;
+        this.bodyHorizontal.onload = onImageLoad;
+        this.bodyVertical.onload = onImageLoad;
+        this.bodyKnickTopLeft.onload = onImageLoad;
+        this.bodyKnickTopRight.onload = onImageLoad;
+        this.bodyKnickBottomLeft.onload = onImageLoad;
+        this.bodyKnickBottomRight.onload = onImageLoad;
+        this.tailUp.onload = onImageLoad;
+        this.tailDown.onload = onImageLoad;
+        this.tailLeft.onload = onImageLoad;
+        this.tailRight.onload = onImageLoad;
+        this.foodImage.onload = onImageLoad;
     }
 
-    // Zeichnet den aktuellen Spielzustand
+    // dx,dy -> 'up' | 'down' | 'left' | 'right'
+    getDir(dx, dy) {
+        if (dx === 1 && dy === 0) return 'right';
+        if (dx === -1 && dy === 0) return 'left';
+        if (dx === 0 && dy === 1) return 'down';
+        if (dx === 0 && dy === -1) return 'up';
+        return null;
+    }
+
+    getBodyImageForSegment(index, snakeBody) {
+        const lastIndex = snakeBody.length - 1;
+        const part = snakeBody[index];
+
+        // 🟢 Kopf
+        if (index === 0) {
+            // Richtung aus dem Model nehmen (Snake.direction)
+            const dir = this.model.snake.direction;
+
+            switch (dir) {
+                case 'up':    return this.snakeHeadUp;
+                case 'down':  return this.snakeHeadDown;
+                case 'left':  return this.snakeHeadLeft;
+                case 'right': return this.snakeHeadRight;
+                default:      return this.snakeHeadRight;
+            }
+        }
+
+        // Schwanz: Richtung = zeigt auf das Segment davor
+        if (index === lastIndex) {
+            const prev = snakeBody[index - 1];
+            const dx = prev.x - part.x;
+            const dy = prev.y - part.y;
+            const dir = this.getDir(dx, dy);
+
+            switch (dir) {
+                case 'up':    return this.tailUp;
+                case 'down':  return this.tailDown;
+                case 'left':  return this.tailLeft;
+                case 'right': return this.tailRight;
+                default:      return this.tailRight;
+            }
+        }
+
+        // 🧩 Mittleres Segment: schaue auf vorheriges und nächstes
+        const prev = snakeBody[index - 1]; // näher am Kopf
+        const next = snakeBody[index + 1]; // näher am Schwanz
+
+        const dirToPrev = this.getDir(prev.x - part.x, prev.y - part.y);
+        const dirToNext = this.getDir(next.x - part.x, next.y - part.y);
+
+        // Gerade horizontal
+        if (
+            (dirToPrev === 'left' && dirToNext === 'right') ||
+            (dirToPrev === 'right' && dirToNext === 'left')
+        ) {
+            return this.bodyHorizontal;
+        }
+
+        // Gerade vertikal
+        if (
+            (dirToPrev === 'up' && dirToNext === 'down') ||
+            (dirToPrev === 'down' && dirToNext === 'up')
+        ) {
+            return this.bodyVertical;
+        }
+
+        // Ecke
+        const pair = `${dirToPrev}-${dirToNext}`;
+
+        switch (pair) {
+            // oben-links
+            case 'up-left':
+            case 'left-up':
+                return this.bodyKnickTopLeft;
+
+            // oben-rechts
+            case 'up-right':
+            case 'right-up':
+                return this.bodyKnickTopRight;
+
+            // unten-links
+            case 'down-left':
+            case 'left-down':
+                return this.bodyKnickBottomLeft;
+
+            // unten-rechts
+            case 'down-right':
+            case 'right-down':
+                return this.bodyKnickBottomRight;
+        }
+
+        // Fallback
+        return this.bodyHorizontal;
+    }
+
     render() {
         const { ctx, model, cellSize } = this;
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-        // Hintergrundbild zeichnen, wenn geladen
+        // Hintergrund
         if (this.backgroundImage.complete && this.backgroundImage.naturalWidth > 0) {
             // Zeichne das Bild, skaliert auf die Größe des Canvas
             ctx.drawImage(this.backgroundImage, 0, 0, this.canvas.width, this.canvas.height);
@@ -31,17 +187,29 @@ export class GameView {
             ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
         }
 
+        const snakeBody = model.snake.body;
 
-        // Schlange (Snake)
-        ctx.fillStyle = 'lime';
-        for (const part of model.snake.body) {
-        ctx.fillRect(part.x * cellSize, part.y * cellSize, cellSize - 1, cellSize - 1);
-        }
+        // 🐍 Schlange zeichnen mit passenden Sprites
+        snakeBody.forEach((part, index) => {
+            const img = this.getBodyImageForSegment(index, snakeBody);
 
-        // Essen (Food)
-        ctx.fillStyle = 'red';
+            ctx.drawImage(
+                img,
+                part.x * cellSize,
+                part.y * cellSize,
+                cellSize,
+                cellSize
+            );
+        });
+
+        // 🍎 Food
         const foodPos = model.food.getPosition();
-        ctx.fillRect(foodPos.x * cellSize, foodPos.y * cellSize, cellSize - 1, cellSize - 1);
-
+        ctx.drawImage(
+            this.foodImage,
+            foodPos.x * cellSize,
+            foodPos.y * cellSize,
+            cellSize,
+            cellSize
+        );
     }
 }

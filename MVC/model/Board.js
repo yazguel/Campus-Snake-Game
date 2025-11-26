@@ -69,12 +69,14 @@ export class Board {
     }
 
     // Setzt den Spielzustand zurück
-    reset() {
-        // Startposition der Schlange
-        this.snake = new Snake(this.initialSnakeX, this.initialSnakeY); 
-        this.food = this.spawnFood();
-        this.gameOver = false;
-    }
+   reset() {
+    const startLength = 3; // gewünschte Anfangslänge
+
+    this.snake = new Snake(this.initialSnakeX, this.initialSnakeY, startLength); 
+    this.food = this.spawnFood();
+    this.gameOver = false;
+}
+
 
     // Prüft, ob eine Position ein Hindernis ist
     isObstacle(pos) {
@@ -100,37 +102,63 @@ export class Board {
     }
 
     // Aktualisiert den Spielzustand pro Tick
-    update() {
-        if (this.gameOver) return;
+   update() {
+    if (this.gameOver) return;
 
-        const newHead = this.snake.move();
+    // Aktuelle Kopfposition
+    const head = this.snake.getHead();
 
-        // 1. Kollision mit Wänden prüfen
-        if (newHead.x < 0 || newHead.x >= this.cols || newHead.y < 0 || newHead.y >= this.rows) {
-            this.gameOver = true;
-            return;
-        }
+    // Richtung, in die sie als nächstes laufen wird
+    const dir = this.snake.nextDirection || this.snake.direction;
 
-        // 2. Kollision mit sich selbst prüfen
-        if (this.snake.body.slice(1).some(part => part.x === newHead.x && part.y === newHead.y)) {
-            this.gameOver = true;
-            return;
-        }
-        
-        // 3. Kollision mit Hindernissen prüfen
-        if (this.isObstacle(newHead)) {
-            this.gameOver = true;
-            return;
-        }
+    // Nächste Kopfposition nur berechnen, noch NICHT bewegen
+    const nextHead = { x: head.x, y: head.y };
 
-        // 4. Essen gefangen?
-        const foodPos = this.food.getPosition();
-        if (newHead.x === foodPos.x && newHead.y === foodPos.y) {
-            this.spawnFood(); 
-        } else {
-            this.snake.shrink(); 
-        }
+    switch (dir) {
+        case 'up':    nextHead.y--; break;
+        case 'down':  nextHead.y++; break;
+        case 'left':  nextHead.x--; break;
+        case 'right': nextHead.x++; break;
     }
+
+    // 1. Kollision mit Wänden prüfen
+    if (
+        nextHead.x < 0 ||
+        nextHead.x >= this.cols ||
+        nextHead.y < 0 ||
+        nextHead.y >= this.rows
+    ) {
+        this.gameOver = true;
+        return;
+    }
+
+    // 2. Kollision mit sich selbst prüfen
+    if (this.snake.body.some(part => part.x === nextHead.x && part.y === nextHead.y)) {
+        this.gameOver = true;
+        return;
+    }
+
+    // 3. Kollision mit Hindernissen prüfen
+    if (this.isObstacle(nextHead)) {
+        this.gameOver = true;
+        return;
+    }
+
+    // 🚶‍♂️ Ab hier wissen wir: der Zug ist sicher → jetzt wirklich bewegen
+    const newHead = this.snake.move(); // fügt den Kopf vorne hinzu
+
+    // 4. Essen gefangen?
+    const foodPos = this.food.getPosition();
+    if (newHead.x === foodPos.x && newHead.y === foodPos.y) {
+        // Wachsen: nicht schrumpfen
+        this.spawnFood();
+    } else {
+        // Normaler Zug: Schwanz entfernen, Länge bleibt gleich
+        this.snake.shrink();
+    }
+}
+
+
 
     // Leitet die Richtungsänderung an die Schlange weiter
     changeDirection(newDir) {
