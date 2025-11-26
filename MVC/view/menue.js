@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 // Canvas anzeigen und Bildschirm wechseln
                 if (canvas) canvas.style.display = 'block';
-                document.getElementById('game-container').style.backgroundImage = "url('/MVC/assets/mensa.png')"; 
+                document.getElementById('game-container').style.backgroundImage = "url('../assets/mensa.png')"; 
                 showScreen(gameScreen);
                 
                 //spiel start

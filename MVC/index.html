@@ -4,7 +4,7 @@
         <meta charset="UTF-8" />
         <title>HSD Campus Snake</title>
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="/MVC/view/style.css">
+        <link rel="stylesheet" href="./view/style.css">
         <style>
             /* canvas { 
                 background: #222; 
@@ -20,7 +20,7 @@
     <body>
         <div id="game-container">
             <div id="main-menu" class="screen active ">
-                <img id="hsd-logo" src="/MVC/assets/titelbild/hsdlogo_pixel.png" alt="HSD Logo">
+                <img id="hsd-logo" src="./assets/titelbild/hsdlogo_pixel.png" alt="HSD Logo">
                 <h1>Campus Snake</h1>
                 <button id="start-button"><span class="play-icon">&#9654;</span> Start</button>
                 <!-- <p>Sammle Credits und überlebe!</p> -->
@@ -30,8 +30,8 @@
             <div id="anleitung-screen" class="screen">
 
             <h2>Anleitung</h2>
-            <p>Steuere die Schlange mit den Tasten: W,S,A,D</p>
-            
+            <p>Steuere die Schlange mit den Tasten</p>
+            <p> W,S,A,D oder den Pfeiltasten</p>
             <button id="anleitung-back" class="back-button">← zurück zum Menü</button>
         </div>
 
@@ -64,6 +64,6 @@
         </div>
 
         <script type="module" src="main.js"></script>
-        <script type="module" src="/MVC/view/menue.js"></script>
+        <script type="module" src="./view/menue.js"></script>
     </body>
 </html>

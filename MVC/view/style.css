@@ -1,4 +1,3 @@
-
 /* Farbvariablen für einfache Anpassung */
 :root {
     --hsd-rot: #e2001a;
@@ -6,7 +5,8 @@
     --dunkelgrau: #1c1c1c;
     --schwarz: #000000;
     --weiss: #ffffff;
-    --pixel-border: 4px; /* Dicke der Pixel-Umrandung */
+    --pixel-border: 4px;
+    /* Dicke der Pixel-Umrandung */
 }
 
 /* Allgemeine Stile und Pixel-Schriftart */
@@ -24,38 +24,43 @@ body {
 
 
 #game-container {
-    width: 800px; 
+    width: 800px;
     height: 800px;
     background-color: var(--schwarz);
     /* Hintergrundbild: Muss ein Pixel-Stil-Bild sein */
-    background-image: url('/MVC/assets/titelbild/hsdgebäude_pixel.png');
+    background-image: url('../assets/titelbild/hsdgebäude_pixel.png');
     background-size: cover;
-    background-position: 35% center;  /*links verschoben */
+    background-position: 35% center;
+    /*links verschoben */
     box-shadow: 0 0 0 var(--pixel-border) var(--schwarz);
     position: relative;
-    overflow: hidden; 
+    overflow: hidden;
 }
 
 #hsd-logo {
-    width: 150px; 
+    width: 150px;
     height: auto;
     margin-bottom: 20px;
     /* Um den Pixel-Look zu unterstreichen, falls das Bild nicht nativ pixelig ist */
-    image-rendering: pixelated; 
+    image-rendering: pixelated;
     /* leichter Pixel-Schatten */
     filter: drop-shadow(3px 3px 0 var(--hsd-rot));
 }
 
 #main-menu h1 {
     /* Reduziere den oberen Rand des H1, da das Logo jetzt darüber liegt */
-    margin-top: 0; 
+    margin-top: 0;
     margin-bottom: 40px;
     font-size: 2.1em;
-     text-shadow: 
-        -4px -4px 0 var(--schwarz),  /* Oben links */
-        3px -3px 0 var(--schwarz),   /* Oben rechts */
-        -3px 3px 0 var(--schwarz),   /* Unten links */
-        3px 3px 0 var(--schwarz);    /* Unten rechts */
+    text-shadow:
+        -4px -4px 0 var(--schwarz),
+        /* Oben links */
+        3px -3px 0 var(--schwarz),
+        /* Oben rechts */
+        -3px 3px 0 var(--schwarz),
+        /* Unten links */
+        3px 3px 0 var(--schwarz);
+    /* Unten rechts */
 }
 
 /* Bildschirme (Menüs) */
@@ -69,19 +74,26 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: rgba(121, 120, 120, 0.5); /* Leichter Overlay über dem Hintergrundbild */
+    background-color: rgba(121, 120, 120, 0.5);
+    /* Leichter Overlay über dem Hintergrundbild */
     padding: 20px;
     box-sizing: border-box;
-    display: none; /* Standardmäßig alle ausblenden */
-    text-shadow: 
-        -2px -2px 0 var(--schwarz),  /* Oben links */
-        2px -2px 0 var(--schwarz),   /* Oben rechts */
-        -2px 2px 0 var(--schwarz),   /* Unten links */
-        2px 2px 0 var(--schwarz);    /* Unten rechts */
+    display: none;
+    /* Standardmäßig alle ausblenden */
+    text-shadow:
+        -2px -2px 0 var(--schwarz),
+        /* Oben links */
+        2px -2px 0 var(--schwarz),
+        /* Oben rechts */
+        -2px 2px 0 var(--schwarz),
+        /* Unten links */
+        2px 2px 0 var(--schwarz);
+    /* Unten rechts */
 }
 
 .screen.active {
-    display: flex; /* Aktiven Bildschirm anzeigen */
+    display: flex;
+    /* Aktiven Bildschirm anzeigen */
 }
 
 /* Button-Stil im Pixel-Look */
@@ -94,7 +106,7 @@ button {
     cursor: pointer;
     border: none;
     /* Pixel-Umrandung mit Box-Shadow simulieren */
-    box-shadow: 0px 5px black, 0px -5px black, 5px 0px black, -5px 0px black, 0px 10px #00000038, 5px 5px #00000038, -5px 5px #00000038, inset 0px 5px #ffffff36 ;
+    box-shadow: 0px 5px black, 0px -5px black, 5px 0px black, -5px 0px black, 0px 10px #00000038, 5px 5px #00000038, -5px 5px #00000038, inset 0px 5px #ffffff36;
     transition: background-color 0.1s, box-shadow 0.1s, color 0.1s;
     font-size: 1.2em;
     min-width: 240px;
@@ -103,21 +115,23 @@ button {
 
 /* neben start play button */
 .play-icon {
-    position: relative; 
-    bottom: 3px; /* mittig positionieren */
-    display: inline-block; 
+    position: relative;
+    bottom: 3px;
+    /* mittig positionieren */
+    display: inline-block;
     filter: drop-shadow(2px 2px 0 var(--schwarz));
 }
 
 button:hover {
-    background-color: var(--hsd-rot); /* HSD-Rot beim Hover */
+    background-color: var(--hsd-rot);
+    /* HSD-Rot beim Hover */
     color: var(--schwarz);
-   box-shadow: 0px 5px black, 0px -5px black, 5px 0px black, -5px 0px black, 0px 10px #00000038, 5px 5px #00000038, -5px 5px #00000038, inset 0px 5px #ffffff36 ;
+    box-shadow: 0px 5px black, 0px -5px black, 5px 0px black, -5px 0px black, 0px 10px #00000038, 5px 5px #00000038, -5px 5px #00000038, inset 0px 5px #ffffff36;
 }
 
 button:active {
-     transform: translateY(5px);
-     box-shadow: 0px 5px black, 0px -5px black, 5px 0px black, -5px 0px black,inset 0px 5px #00000038;
+    transform: translateY(5px);
+    box-shadow: 0px 5px black, 0px -5px black, 5px 0px black, -5px 0px black, inset 0px 5px #00000038;
 }
 
 #main-menu p {
@@ -142,6 +156,7 @@ button:active {
 }
 
 .game-over-title {
-    color: var(--hsd-rot); /* Rot für "Game Over" */
+    color: var(--hsd-rot);
+    /* Rot für "Game Over" */
     font-size: 3em;
 }

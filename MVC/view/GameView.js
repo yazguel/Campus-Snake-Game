@@ -7,12 +7,12 @@ export class GameView {
 
         // Hintergrund
         this.backgroundImage = new Image();
-                
+
         // View registriert als Level-Change-Listener im Model
         model.onLevelChange = (assetPath) => this.loadBackground(assetPath);
-        
+
         // Initiales Laden des Hintergrunds (wird durch reset() in Board aufgerufen)
-        this.loadBackground(model.backgroundAsset); 
+        this.loadBackground(model.backgroundAsset);
 
 
         // Köpfe in 4 Richtungen
@@ -84,21 +84,21 @@ export class GameView {
         this.foodImage.onload = onImageLoad;
     }
 
-       // Hintergrundbild nur bei Level-Wechsel laden
+    // Hintergrundbild nur bei Level-Wechsel laden
     loadBackground(assetName) {
         const assetPath = `assets/${assetName}`;
-        
+
         // Nur neu laden, wenn sich der Pfad geändert hat
         if (this.backgroundImage.src.endsWith(assetPath)) {
             return;
         }
-        
-        this.backgroundImage.src = assetPath; 
-        
+
+        this.backgroundImage.src = assetPath;
+
         // Bild ist geladen -> dann gezeichnet
         this.backgroundImage.onload = () => {
             // Nach dem Laden einmal neu rendern, falls das Spiel schon läuft
-            this.render(); 
+            this.render();
         };
     }
 
@@ -122,11 +122,11 @@ export class GameView {
             const dir = this.model.snake.direction;
 
             switch (dir) {
-                case 'up':    return this.snakeHeadUp;
-                case 'down':  return this.snakeHeadDown;
-                case 'left':  return this.snakeHeadLeft;
+                case 'up': return this.snakeHeadUp;
+                case 'down': return this.snakeHeadDown;
+                case 'left': return this.snakeHeadLeft;
                 case 'right': return this.snakeHeadRight;
-                default:      return this.snakeHeadRight;
+                default: return this.snakeHeadRight;
             }
         }
 
@@ -138,11 +138,11 @@ export class GameView {
             const dir = this.getDir(dx, dy);
 
             switch (dir) {
-                case 'up':    return this.tailUp;
-                case 'down':  return this.tailDown;
-                case 'left':  return this.tailLeft;
+                case 'up': return this.tailUp;
+                case 'down': return this.tailDown;
+                case 'left': return this.tailLeft;
                 case 'right': return this.tailRight;
-                default:      return this.tailRight;
+                default: return this.tailRight;
             }
         }
 
@@ -212,10 +212,9 @@ export class GameView {
 
         const snakeBody = model.snake.body;
 
-        // 🐍 Schlange zeichnen mit passenden Sprites
+        // Schlange zeichnen mit passenden Sprites
         snakeBody.forEach((part, index) => {
             const img = this.getBodyImageForSegment(index, snakeBody);
-
             ctx.drawImage(
                 img,
                 part.x * cellSize,
@@ -225,7 +224,7 @@ export class GameView {
             );
         });
 
-        // 🍎 Food
+        // Food
         const foodPos = model.food.getPosition();
         ctx.drawImage(
             this.foodImage,
