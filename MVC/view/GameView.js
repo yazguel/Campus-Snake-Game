@@ -7,7 +7,13 @@ export class GameView {
 
         // Hintergrund
         this.backgroundImage = new Image();
-        this.backgroundImage.src = 'assets/mensa.png';
+                
+        // View registriert als Level-Change-Listener im Model
+        model.onLevelChange = (assetPath) => this.loadBackground(assetPath);
+        
+        // Initiales Laden des Hintergrunds (wird durch reset() in Board aufgerufen)
+        this.loadBackground(model.backgroundAsset); 
+
 
         // Köpfe in 4 Richtungen
         this.snakeHeadRight = new Image();
@@ -77,6 +83,25 @@ export class GameView {
         this.tailRight.onload = onImageLoad;
         this.foodImage.onload = onImageLoad;
     }
+
+       // Hintergrundbild nur bei Level-Wechsel laden
+    loadBackground(assetName) {
+        const assetPath = `assets/${assetName}`;
+        
+        // Nur neu laden, wenn sich der Pfad geändert hat
+        if (this.backgroundImage.src.endsWith(assetPath)) {
+            return;
+        }
+        
+        this.backgroundImage.src = assetPath; 
+        
+        // Bild ist geladen -> dann gezeichnet
+        this.backgroundImage.onload = () => {
+            // Nach dem Laden einmal neu rendern, falls das Spiel schon läuft
+            this.render(); 
+        };
+    }
+
 
     // dx,dy -> 'up' | 'down' | 'left' | 'right'
     getDir(dx, dy) {
