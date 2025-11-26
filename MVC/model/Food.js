@@ -1,4 +1,3 @@
-// verwaltet Position des Essens
 export class Food {
     constructor(pos) {
         this.position = pos;

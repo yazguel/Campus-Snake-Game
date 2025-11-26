@@ -179,11 +179,9 @@ export class GameView {
 
         // Hintergrund
         if (this.backgroundImage.complete && this.backgroundImage.naturalWidth > 0) {
-            // Zeichne das Bild, skaliert auf die Größe des Canvas
             ctx.drawImage(this.backgroundImage, 0, 0, this.canvas.width, this.canvas.height);
         } else {
-            // Fallback: Wenn Bild nicht geladen ist, zeichne weiterhin einen gelben Hintergrund
-            ctx.fillStyle = 'yellow';
+            ctx.fillStyle = 'gray';
             ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
         }
 

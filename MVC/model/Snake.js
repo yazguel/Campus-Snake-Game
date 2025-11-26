@@ -49,7 +49,6 @@ export class Snake {
         // Neuen Kopf hinzufügen
         this.body.unshift(head);
 
-        // Schwanz wird im Board.js entfernt, wenn kein Essen gefangen wurde
         return head;
     }
 
@@ -60,7 +59,6 @@ export class Snake {
 
     // Prüft, ob Position von der Schlange besetzt ist
     isOnSnake(pos) {
-        // Board prüft auf Kollision mit Kopf
         return this.body.some(part => part.x === pos.x && part.y === pos.y);
     }
 }
