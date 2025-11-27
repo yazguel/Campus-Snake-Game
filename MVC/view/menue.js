@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Abruf des Zurück-Pfeils im Game-Screen
     const backToLevelButton = document.getElementById('back-to-level-button'); 
+    //const backToLevelButton = document.getElementById(pixel-back-btn);
     const canvas = document.getElementById('gameCanvas');
 
 

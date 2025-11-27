@@ -155,8 +155,63 @@ button:active {
     box-shadow: none;
 }
 
+.credits-list {
+    line-height: 2;   /* Abstand zwischen den Zeilen */
+}
+
+
 .game-over-title {
     color: var(--hsd-rot);
     /* Rot für "Game Over" */
     font-size: 3em;
+}
+
+#anleitung-screen p {
+    line-height: 1.5;
+}
+
+/* .pixel-back-btn {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+
+    font-family: 'Press Start 2P';
+    font-size: 15px;
+
+    background: black;
+    color: #e60028;
+    border: 3px solid #e60028;
+
+    padding: 6px;              /* gleichmäßig, klein 
+    
+    width: auto;                /* keine feste Breite 
+    min-width: 0;               /* Standard-Button-Breite aufheben 
+    display: inline-flex;       /* nur so breit wie Inhalt 
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    box-shadow: 4px 4px 0 black;
+    transition: 0.1s;
+} */
+
+
+
+/* Credits Badge oben rechts */
+.pixel-credits-badge {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+
+    font-family: 'Press Start 2P';
+    font-size: 11px;
+
+    background: black;
+    color: #e60028;
+
+    padding: 10px 14px;
+    border: 3px solid #e60028;
+
+    box-shadow: 4px 4px 0 black;
 }
