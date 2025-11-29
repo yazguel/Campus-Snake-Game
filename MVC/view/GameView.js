@@ -199,7 +199,13 @@ export class GameView {
     }
 
     render() {
+        // Punktestand aktualisieren
+        document.getElementById("scoreDisplay").textContent =
+        "CREDITS: " + this.model.score;
+
+        // Canvas-Kontext & Model-Referenz
         const { ctx, model, cellSize } = this;
+
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
         // Hintergrund

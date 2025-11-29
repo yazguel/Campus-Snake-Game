@@ -13,6 +13,9 @@ export class Board {
         this.obstacles = [];
         this.backgroundAsset = '';
 
+        this.score = 0; //Eigenschaft vom Score
+        this.onWin = null;
+
         // Callback-Funktion, die die View aufruft, wenn das Level-Asset geladen wurde
         this.onLevelChange = (assetName) => { };
         //this.loadLevel(0);
@@ -48,6 +51,8 @@ export class Board {
         this.snake = new Snake(this.initialSnakeX, this.initialSnakeY, startLength);
         this.food = this.spawnFood();
         this.gameOver = false;
+
+        this.score = 0; //Score Initialisieren
     }
 
     // Methode zum Wechseln des Levels
@@ -122,12 +127,23 @@ export class Board {
             return;
         }
 
-        // 🚶‍♂️ Ab hier wissen wir: der Zug ist sicher → jetzt wirklich bewegen
+        // Ab hier wissen wir: der Zug ist sicher => jetzt wirklich bewegen
         const newHead = this.snake.move(); // fügt den Kopf vorne hinzu
 
         // 4. Essen gefangen?
         const foodPos = this.food.getPosition();
         if (newHead.x === foodPos.x && newHead.y === foodPos.y) {
+            
+            this.score++;
+
+            // Level geschafft ab 10 Credits
+            if (this.score >= 10){
+                this.gameOver = true;
+                if (this.onWin){
+                    this.onWin(); //Gewinn-Bildschirm wird angezeigt
+                }
+                return;
+            }
             // Wachsen: nicht schrumpfen
             this.spawnFood();
         } else {

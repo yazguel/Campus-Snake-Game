@@ -47,21 +47,27 @@
             <!-- Credits-Punkte oben rechts -->
         </div>
 
-            <div id="level-select-menu" class="screen">
-                <h2>Level auswählen</h2>
-                <button class="level-button" data-level="1">Level 1</button>
-                <button class="level-button" data-level="2">Level 2</button>
-                <button class="level-button" data-level="3">Level 3</button>
-                <button id="back-button" class="back-button">← zurück zum Menü</button>
-            </div>
+        <div id="level-select-menu" class="screen">
+            <h2>Level auswählen</h2>
+            <button class="level-button" data-level="1">Level 1</button>
+            <button class="level-button" data-level="2">Level 2</button>
+            <button class="level-button" data-level="3">Level 3</button>
+            <button id="back-button" class="back-button">← zurück zum Menü</button>
+        </div>
+
+        <div id="win-screen" class="screen">
+            <h2>Gewonnen!</h2>
+            <p>Du hast 10 CREDITS gesammelt </p>
+            <button id="win-back" class="back-button"> zurück zum Menü</button>
+        </div>
             
         <div id="game-screen" class="screen">
             <!-- Zurück zur Level-Auswahl -->
             <!-- <button id="pixel-back-btn" class="pixel-back-btn">←</button> -->
-            <div class="pixel-credits-badge">CREDITS: </div>
+            <div id="scoreDisplay" class="pixel-credits-badge">CREDITS: 0</div>
                 <!-- <button id="back-to-level-button" class="back-arrow-button" title="Zurück zur Level-Auswahl">
-                    &#x25C0; -->
-                </button>
+                    &#x25C0; 
+                </button>-->
                 <canvas id="gameCanvas" width="800" height="800"></canvas>
         </div>
 
