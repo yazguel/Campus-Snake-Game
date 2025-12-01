@@ -208,6 +208,11 @@ export class GameView {
 
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
+        // Hintergrund - nur rendern wenn snake existiert (Spiel gestartet)
+        if (!model.snake) {
+            return; // Spiel noch nicht gestartet, nichts rendern
+        }
+
         // Hintergrund
         if (this.backgroundImage.complete && this.backgroundImage.naturalWidth > 0) {
             ctx.drawImage(this.backgroundImage, 0, 0, this.canvas.width, this.canvas.height);
