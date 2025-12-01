@@ -3,13 +3,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const mainMenu        = document.getElementById('main-menu');
     const levelSelectMenu = document.getElementById('level-select-menu');
     const gameScreen      = document.getElementById('game-screen');
-    // const gameOverScreen  = document.getElementById('game-over-screen'); // aktuell nicht vorhanden
 
     const startButton     = document.getElementById('start-button');
     const backButton      = document.getElementById('back-button');
     const levelButtons    = document.querySelectorAll('.level-button');
-    // const restartYes      = document.getElementById('restart-yes');      // aktuell nicht vorhanden
-    // const restartNo       = document.getElementById('restart-no');       // aktuell nicht vorhanden
     
     const anleitungButton  = document.getElementById('anleitung-button');
     const creditsButton    = document.getElementById('credits-button');
