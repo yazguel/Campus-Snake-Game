@@ -13,10 +13,12 @@ export class Board {
         this.obstacles = [];
         this.backgroundAsset = '';
 
-        this.score = 0; //Eigenschaft vom Score
+        this.score = 0;
         this.onWin = null;
+        this.onGameOver = null;
+        this.paused = false;
+        this.gameOverTriggered = false;
 
-        // Callback-Funktion, die die View aufruft, wenn das Level-Asset geladen wurde
         this.onLevelChange = (assetName) => { };
         //this.loadLevel(0);
     }
@@ -43,16 +45,19 @@ export class Board {
         this.reset();
     }
 
-    // Setzt den Spielzustand zurück
     reset() {
-        // INSTANZIIERT die importierte Snake-Klasse
-        const startLength = 3; // gewünschte Anfangslänge
+        const startLength = 3;
 
-        this.snake = new Snake(this.initialSnakeX, this.initialSnakeY, startLength);
-        this.food = this.spawnFood();
         this.gameOver = false;
+        this.paused = false;
+        this.gameOverTriggered = false;
+        this.score = 0;
 
-        this.score = 0; //Score Initialisieren
+        this.snake = null;
+        this.snake = new Snake(this.initialSnakeX, this.initialSnakeY, startLength);
+        
+        this.food = null;
+        this.food = this.spawnFood();
     }
 
     // Methode zum Wechseln des Levels
@@ -86,7 +91,7 @@ export class Board {
 
     // Aktualisiert den Spielzustand pro Tick
     update() {
-        if (this.gameOver) return;
+        if (this.gameOver || this.paused) return;
 
         // Aktuelle Kopfposition
         const head = this.snake.getHead();
@@ -112,18 +117,30 @@ export class Board {
             nextHead.y >= this.rows
         ) {
             this.gameOver = true;
+            if (this.onGameOver && !this.gameOverTriggered) {
+                this.gameOverTriggered = true;
+                this.onGameOver();
+            }
             return;
         }
 
         // 2. Kollision mit sich selbst prüfen
         if (this.snake.body.some(part => part.x === nextHead.x && part.y === nextHead.y)) {
             this.gameOver = true;
+            if (this.onGameOver && !this.gameOverTriggered) {
+                this.gameOverTriggered = true;
+                this.onGameOver();
+            }
             return;
         }
 
         // 3. Kollision mit Hindernissen prüfen
         if (this.isObstacle(nextHead)) {
             this.gameOver = true;
+            if (this.onGameOver && !this.gameOverTriggered) {
+                this.gameOverTriggered = true;
+                this.onGameOver();
+            }
             return;
         }
 
@@ -136,11 +153,11 @@ export class Board {
             
             this.score++;
 
-            // Level geschafft ab 10 Credits
             if (this.score >= 10){
                 this.gameOver = true;
+                this.gameOverTriggered = true;
                 if (this.onWin){
-                    this.onWin(); //Gewinn-Bildschirm wird angezeigt
+                    this.onWin();
                 }
                 return;
             }
@@ -159,6 +176,20 @@ export class Board {
 
     currentSpeed() {
         return this.speed;
+    }
+
+    // Pause-Funktionen
+    pause() {
+        this.paused = true;
+    }
+
+    resume() {
+        this.paused = false;
+    }
+
+    togglePause() {
+        this.paused = !this.paused;
+        return this.paused;
     }
 
 }

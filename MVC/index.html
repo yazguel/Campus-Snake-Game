@@ -60,6 +60,13 @@
             <p>Du hast 10 CREDITS gesammelt </p>
             <button id="win-back" class="back-button"> zurück zum Menü</button>
         </div>
+
+        <div id="game-over-screen" class="screen">
+            <h2 class="game-over-title">Game Over</h2>
+            <p id="game-over-score">Du hast <span id="final-score">0</span> CREDITS gesammelt</p>
+            <button id="game-over-restart-button">Neustart</button>
+            <button id="game-over-menu-button" class="back-button">Zurück zum Menü</button>
+        </div>
             
         <div id="game-screen" class="screen">
             <!-- Zurück zur Level-Auswahl -->
@@ -69,6 +76,13 @@
                     &#x25C0; 
                 </button>-->
                 <canvas id="gameCanvas" width="800" height="800"></canvas>
+        </div>
+
+        <div id="pause-menu" class="screen">
+            <h2>Pause</h2>
+            <button id="resume-button">Fortsetzen</button>
+            <button id="restart-button">Neustart</button>
+            <button id="pause-back-to-menu-button">Zur Startseite</button>
         </div>
 
         <script type="module" src="main.js"></script>

@@ -77,8 +77,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     "url('../assets/mensa.png')";
                 showScreen(gameScreen);
                 
-                // Spielstart (Keyboard-Event)
-                document.dispatchEvent(new KeyboardEvent('keydown', { key: level })); 
+                if (window.gameController) {
+                    window.gameController.start(parseInt(level));
+                } else {
+                    document.dispatchEvent(new KeyboardEvent('keydown', { key: level })); 
+                }
                 
             } else {
                 console.warn(`Level ${level} ist noch nicht implementiert.`);

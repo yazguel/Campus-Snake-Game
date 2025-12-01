@@ -164,6 +164,27 @@ button:active {
     color: var(--hsd-rot);
     /* Rot für "Game Over" */
     font-size: 3em;
+    margin-bottom: 30px;
+    text-shadow:
+        -4px -4px 0 var(--schwarz),
+        3px -3px 0 var(--schwarz),
+        -3px 3px 0 var(--schwarz),
+        3px 3px 0 var(--schwarz);
+}
+
+#game-over-screen {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+#game-over-screen p {
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+#final-score {
+    color: var(--hsd-rot);
+    font-size: 1.3em;
 }
 
 #anleitung-screen p {
@@ -214,4 +235,21 @@ button:active {
     border: 3px solid #e60028;
 
     box-shadow: 4px 4px 0 black;
+}
+
+/* Pause-Menü */
+#pause-menu {
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+}
+
+#pause-menu h2 {
+    color: var(--hsd-rot);
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    text-shadow:
+        -4px -4px 0 var(--schwarz),
+        3px -3px 0 var(--schwarz),
+        -3px 3px 0 var(--schwarz),
+        3px 3px 0 var(--schwarz);
 }
