@@ -32,24 +32,30 @@
                 <button id="reset-progress">Fortschritt zurücksetzen</button>
             </div>
         <div id="anleitung-screen" class="screen">
-            <h2>Anleitung</h2>
-            <p>Sammle Credits und überlebe!</p>
-            <p>Steuere die Schlange mit den Tasten W,S,A,D oder den Pfeiltasten</p>
-            <button id="anleitung-back" class="back-button">← zurück zum Menü</button>
+            <div class="anleitung-box">
+                <h2>Anleitung</h2>
+                    <p>
+                        Steuere die Schlange mit den Tasten
+                        <span class="highlight-white">W, S, A, D</span> <br>oder den Pfeiltasten.
+                    </p>
+                    <p>Sammle <span class="highlight-white">10 Credits</span>, um das Level zu bestehen und zum nächsten Level aufzusteigen.</p>
+                <button id="anleitung-back" class="back-button">zurück zum Menü</button>
+            </div>
         </div>
 
         <div id="credits-screen" class="screen">
-            <h2>Credits</h2>
-            <p class="credits-list">
-                Levin Borgmeier<br>
-                Nilgün Kaya<br>
-                Yazgül Kaya<br>
-                Felix Nienhaus<br>
-                Nils Keller<br>
-                Anh Nguyen
-            </p>
-            <button id="credits-back" class="back-button">← zurück zum Menü</button>
-            <!-- Credits-Punkte oben rechts -->
+           <div class="credits-box">
+                <h2>Credits</h2>
+                <p class="credits-list">
+                    Levin Borgmeier<br>
+                    Nilgün Kaya<br>
+                    Yazgül Kaya<br>
+                    Felix Nienhaus<br>
+                    Nils Keller<br>
+                    Anh Nguyen
+                </p>
+                <button id="credits-back" class="back-button">zurück zum Menü</button>
+            </div>
         </div>
 
         <div id="level-select-menu" class="screen">
@@ -57,7 +63,7 @@
             <button class="level-button" data-level="1">Level 1</button>
             <button class="level-button" data-level="2">Level 2</button>
             <button class="level-button" data-level="3">Level 3</button>
-            <button id="back-button" class="back-button">← zurück zum Menü</button>
+            <button id="back-button" class="back-button">zurück zum Menü</button>
         </div>
 
         <div id="win-screen" class="screen">
@@ -67,7 +73,6 @@
             <button id="win-back" class="back-button">Zurück zum Menü</button>
         </div>
 
-
         <div id="game-over-screen" class="screen">
             <h2 class="game-over-title">Game Over</h2>
             <p id="game-over-score">Du hast <span id="final-score">0</span> CREDITS gesammelt</p>
@@ -76,15 +81,10 @@
         </div>
             
         <div id="game-screen" class="screen">
-            <!-- Zurück zur Level-Auswahl -->
-            <!-- <button id="pixel-back-btn" class="pixel-back-btn">←</button> -->
             <button id="pause-btn" class="pixel-pause-btn">
                 <i class="fa-sharp fa-solid fa-pause"></i>
             </button>
             <div id="scoreDisplay" class="pixel-credits-badge">CREDITS: 0</div>
-                <!-- <button id="back-to-level-button" class="back-arrow-button" title="Zurück zur Level-Auswahl">
-                    &#x25C0; 
-                </button>-->
                 <canvas id="gameCanvas" width="800" height="800"></canvas>
         </div>
 

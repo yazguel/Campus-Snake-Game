@@ -48,6 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const resumeButton = document.getElementById('resume-button');
     const restartButton = document.getElementById('restart-button');
     const pauseBackToMenuButton = document.getElementById('pause-back-to-menu-button');
+    const pauseBtn = document.getElementById('pause-btn');
     const levelSelectMenu = document.getElementById('level-select-menu');
     const mainMenu = document.getElementById('main-menu');
     const winNextButton = document.getElementById('win-next-level');
@@ -81,6 +82,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 gameContainer.style.backgroundImage = '';
             }
             showScreen(mainMenu);
+        });
+    }
+
+   if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+            if (gameController.model.snake && !gameController.model.gameOver) {
+                const isPaused = gameController.model.togglePause();
+                gameController.showPauseMenu(isPaused);
+            }
         });
     }
 

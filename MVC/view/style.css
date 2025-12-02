@@ -22,12 +22,10 @@ body {
     text-align: center;
 }
 
-
 #game-container {
     width: 800px;
     height: 800px;
     background-color: var(--schwarz);
-    /* Hintergrundbild: Muss ein Pixel-Stil-Bild sein */
     background-image: url('../assets/titelbild/hsdgebäude_pixel.png');
     background-size: cover;
     background-position: 35% center;
@@ -155,14 +153,51 @@ button:active {
     box-shadow: none;
 }
 
+/* Anleitung */
+#anleitung-screen .anleitung-box {
+    background: var(--schwarz);
+    color: var(--hsd-rot);
+
+    border: 3px solid var(--hsd-rot);
+    box-shadow: 4px 4px 0 var(--schwarz);
+
+    padding: 25px;
+    margin-top: 20px;
+
+    width: 70%;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.highlight-white {
+    color: var(--weiss);
+}
+
+#anleitung-screen h2,
+#credits-screen h2 {
+    color: var(--weiss);
+}
+
+/* Credits */
 .credits-list {
     line-height: 2;   /* Abstand zwischen den Zeilen */
 }
 
+#credits-screen .credits-box {
+    background: var(--schwarz);
+    color: var(--hsd-rot);
+
+    border: 3px solid var(--hsd-rot);
+    box-shadow: 4px 4px 0 var(--schwarz);
+
+    padding: 25px;
+    width: 70%;
+    text-align: center;
+    margin-top: 20px;
+}
 
 .game-over-title {
     color: var(--hsd-rot);
-    /* Rot für "Game Over" */
     font-size: 3em;
     margin-bottom: 30px;
     text-shadow:
@@ -190,32 +225,6 @@ button:active {
 #anleitung-screen p {
     line-height: 1.5;
 }
-
-/* .pixel-back-btn {
-    position: absolute;
-    top: 25px;
-    left: 25px;
-
-    font-family: 'Press Start 2P';
-    font-size: 15px;
-
-    background: black;
-    color: #e60028;
-    border: 3px solid #e60028;
-
-    padding: 6px;              /* gleichmäßig, klein 
-    
-    width: auto;                /* keine feste Breite 
-    min-width: 0;               /* Standard-Button-Breite aufheben 
-    display: inline-flex;       /* nur so breit wie Inhalt 
-    justify-content: center;
-    align-items: center;
-
-    cursor: pointer;
-
-    box-shadow: 4px 4px 0 black;
-    transition: 0.1s;
-} */
 
 /* Credits Badge oben rechts */
 .pixel-credits-badge {
@@ -266,6 +275,4 @@ button:active {
     opacity: 0.5;
     cursor: not-allowed;
 }
-
-
 
