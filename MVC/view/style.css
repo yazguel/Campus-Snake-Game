@@ -262,5 +262,10 @@ button:active {
     border: 4px solid var(--schwarz);  
     box-shadow: 4px 4px 0 var(--schwarz); 
 }
+.level-button.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 
 

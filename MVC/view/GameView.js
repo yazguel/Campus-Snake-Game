@@ -1,4 +1,4 @@
-export class GameView {
+/*export class GameView {
     constructor(canvas, model) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
@@ -245,4 +245,4 @@ export class GameView {
             cellSize
         );
     }
-}
+}*/

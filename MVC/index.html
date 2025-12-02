@@ -8,6 +8,7 @@
         <!-- Pause Button  -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
         <link rel="stylesheet" href="./view/style.css">
+        <link href="./assets/titelbild/HSD_Snake_Logo.png" rel="icon" type="icon">
         <style>
             /* canvas { 
                 background: #222; 
@@ -28,6 +29,7 @@
                 <button id="start-button"><span class="play-icon">&#9654;</span> Start</button>
                 <button id="anleitung-button" class="menu-sub-button">Anleitung</button>
                 <button id="credits-button" class="menu-sub-button">Credits</button>
+                <button id="reset-progress">Fortschritt zurücksetzen</button>
             </div>
         <div id="anleitung-screen" class="screen">
             <h2>Anleitung</h2>
@@ -61,8 +63,10 @@
         <div id="win-screen" class="screen">
             <h2>Gewonnen!</h2>
             <p>Du hast 10 CREDITS gesammelt </p>
-            <button id="win-back" class="back-button"> zurück zum Menü</button>
+            <button id="win-next-level">Weiter zum nächsten Level</button>
+            <button id="win-back" class="back-button">Zurück zum Menü</button>
         </div>
+
 
         <div id="game-over-screen" class="screen">
             <h2 class="game-over-title">Game Over</h2>

@@ -14,12 +14,12 @@ export class MainController {
         const levelChoices = {
             '1': 1, '2': 2, '3': 3
         };
-        
+
         if (levelChoices[e.key]) {
             this.gameController.start(levelChoices[e.key]);
-        } else if (e.key === ' ') {
-            this.gameController.start(1);
         }
+        // Kein else-if mit SPACE mehr
+
         },
         { once: true });
     }

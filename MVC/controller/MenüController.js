@@ -1,3 +1,4 @@
+// controller/MenüController.js
 document.addEventListener('DOMContentLoaded', () => {
     // Element-Abrufe
     const mainMenu        = document.getElementById('main-menu');
@@ -15,14 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const anleitungBack    = document.getElementById('anleitung-back');
     const creditsBack      = document.getElementById('credits-back');
 
-    // Zurück-Pfeil im Game-Screen (bei dir im HTML auskommentiert)
-    // const backToLevelButton = document.getElementById('back-to-level-button');
     const canvas          = document.getElementById('gameCanvas');
 
     const winScreen = document.getElementById('win-screen');
     const winBack   = document.getElementById('win-back');
 
-    // Funktion zum Umschalten der Bildschirme
     function showScreen(screenToShow) {
         document.querySelectorAll('.screen').forEach(screen => {
             screen.classList.remove('active');
@@ -30,22 +28,56 @@ document.addEventListener('DOMContentLoaded', () => {
         screenToShow.classList.add('active');
     }
 
+    // Hilfsfunktion: aus globalem State lesen
+    function getUnlockedMaxLevel() {
+        return window.unlockedMaxLevel || 1;
+    }
+
+    // Level-Buttons je nach Fortschritt sperren/freischalten
+    function updateLevelButtons() {
+        const max = getUnlockedMaxLevel();
+
+        levelButtons.forEach(button => {
+            const level = parseInt(button.dataset.level, 10);
+
+            if (level <= max) {
+                button.disabled = false;
+                button.classList.remove('locked');
+            } else {
+                button.disabled = true;
+                button.classList.add('locked');
+            }
+        });
+    }
+    const resetProgressBtn = document.getElementById('reset-progress');
+
+    if (resetProgressBtn) {
+        resetProgressBtn.addEventListener('click', () => {
+            localStorage.removeItem('unlockedMaxLevel');
+            window.unlockedMaxLevel = 1;
+
+            alert("Fortschritt wurde zurückgesetzt!");
+
+            // Level-Buttons aktualisieren
+            updateLevelButtons();
+        });
+    }
+
+
     // --- 1. Hauptmenü Navigation ---
 
-    // Start
     if (startButton) {
         startButton.addEventListener('click', () => {
+            updateLevelButtons();
             showScreen(levelSelectMenu);
         });
     }
 
-    // Anleitung
     if (anleitungButton && anleitungBack) {
         anleitungButton.addEventListener('click', () => { showScreen(anleitungScreen); });
         anleitungBack.addEventListener('click', () => { showScreen(mainMenu); });
     }
 
-    // Credits
     if (creditsButton && creditsBack) {
         creditsButton.addEventListener('click', () => { showScreen(creditsScreen); });
         creditsBack.addEventListener('click', () => { showScreen(mainMenu); });
@@ -53,7 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 2. Level Auswahl & Spielstart ---
 
-    // Zurück zum Menü (von Level-Auswahl)
     if (backButton) {
         backButton.addEventListener('click', () => {
             showScreen(mainMenu);
@@ -63,48 +94,39 @@ document.addEventListener('DOMContentLoaded', () => {
     // Beim Klick auf einen Level-Button
     levelButtons.forEach(button => {
         button.addEventListener('click', (event) => {
-            const level = event.target.dataset.level;
-            
-            if (level === '1') {
-                console.log(`Starte Spiel auf Level: ${level}`);
-                
-                // Canvas anzeigen und Bildschirm wechseln
-                if (canvas) canvas.style.display = 'block';
-                document.getElementById('game-container').style.backgroundImage =
-                    "url('../assets/mensa.png')";
-                showScreen(gameScreen);
-                
-                if (window.gameController) {
-                    window.gameController.start(parseInt(level));
-                } else {
-                    document.dispatchEvent(new KeyboardEvent('keydown', { key: level })); 
-                }
-                
+            const selectedLevel = parseInt(event.currentTarget.dataset.level, 10);
+            const maxAllowed = getUnlockedMaxLevel();
+
+            if (selectedLevel > maxAllowed) {
+                alert(`Level ${selectedLevel} ist noch gesperrt. 
+Spiele zuerst Level ${selectedLevel - 1}.`);
+                return;
+            }
+
+            console.log(`Starte Spiel auf Level: ${selectedLevel}`);
+
+            if (canvas) canvas.style.display = 'block';
+            showScreen(gameScreen);
+
+            if (window.gameController) {
+                window.gameController.start(selectedLevel);
             } else {
-                console.warn(`Level ${level} ist noch nicht implementiert.`);
+                document.dispatchEvent(
+                    new KeyboardEvent('keydown', { key: String(selectedLevel) })
+                );
             }
         });
     });
 
-    // --- 3. Game Screen Navigation ---
-
-    // Falls du irgendwann wieder einen "zurück"-Button im Game-Screen aktivierst:
-    /*
-    if (backToLevelButton) {
-        backToLevelButton.addEventListener('click', () => {
-            showScreen(levelSelectMenu);
-        });
-    }
-    */
-
-    // --- 4. Win Screen ---
+    // --- 3. Win Screen zurück zum Menü ---
 
     if (winBack) {
         winBack.addEventListener('click', () => {
-            // hier kein stopGame(), sonst ReferenceError
+            updateLevelButtons();
             showScreen(levelSelectMenu);   // Zur Level-Auswahl
         });
     }
 
-    // (Game-Over-Logik kannst du später wieder ergänzen, wenn du HTML dafür hast)
+    // initial einmal setzen
+    updateLevelButtons();
 });

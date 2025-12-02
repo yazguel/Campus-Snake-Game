@@ -53,9 +53,11 @@ export class GameController {
 
             if (dirMap[e.key]) {
                 this.model.changeDirection(dirMap[e.key]);
-            } else if (e.key === ' ' && this.model.gameOver) {
-                this.model.nextLevel();
             }
+
+            // Kein else-if mehr für die Leertaste.
+            // SPACE macht im Spiel nichts mehr.
+
         };
         
         document.addEventListener('keydown', this.keydownHandler);
