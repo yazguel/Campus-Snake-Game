@@ -1,4 +1,3 @@
-// FoodView.js
 export class FoodView {
     constructor(ctx, model, cellSize, onAssetLoad) {
         this.ctx = ctx;

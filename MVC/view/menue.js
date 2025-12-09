@@ -1,4 +1,3 @@
-// MenuView.js
 export class menue {
     constructor(model) {
         this.model = model;

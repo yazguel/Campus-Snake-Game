@@ -1,4 +1,3 @@
-// SnakeView.js
 export class SnakeView {
     constructor(ctx, model, cellSize, onAssetLoad) {
         this.ctx = ctx;

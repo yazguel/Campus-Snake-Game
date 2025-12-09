@@ -1,4 +1,3 @@
-// controller/MenüController.js
 document.addEventListener('DOMContentLoaded', () => {
     // Element-Abrufe
     const mainMenu        = document.getElementById('main-menu');

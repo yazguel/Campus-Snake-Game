@@ -1,4 +1,3 @@
-// controller/GameController.js
 export class GameController {
 
     constructor(model, view) {
@@ -23,11 +22,141 @@ export class GameController {
         if (!this.eventsBound) {
             this.bindEvents();
         }
-        this.model.loadLevel(levelIndex - 1);
+        this.loadLevel(levelIndex - 1);
         this.view.render();
         this.gameLoop();
         this.renderLoop();
         this.showPauseMenu(false);
+    }
+
+    // Lädt ein Level und setzt das Spiel zurück
+    loadLevel(levelIndex) {
+        this.model.loadLevel(levelIndex);
+        this.resetGame();
+    }
+
+    // Setzt das Spiel zurück
+    resetGame() {
+        this.model.gameOver = false;
+        this.model.paused = false;
+        this.model.gameOverTriggered = false;
+        this.model.score = 0;
+
+        const startLength = 3;
+        this.model.snake = this.model.createSnake(
+            this.model.initialSnakeX, 
+            this.model.initialSnakeY, 
+            startLength
+        );
+        
+        this.model.food = this.spawnFood();
+    }
+
+    // Platziert das Essen an einer zufälligen, freien Position
+    spawnFood() {
+        let newPos;
+        do {
+            newPos = {
+                x: Math.floor(Math.random() * this.model.cols),
+                y: Math.floor(Math.random() * this.model.rows)
+            };
+        } while (
+            this.model.snake.isOnSnake(newPos) || 
+            this.model.isObstacle(newPos)
+        );
+
+        if (this.model.food) {
+            this.model.food.setPosition(newPos);
+        } else {
+            this.model.food = this.model.createFood(newPos);
+        }
+        return this.model.food;
+    }
+
+    // Aktualisiert den Spielzustand pro Tick
+    updateGame() {
+        if (this.model.gameOver || this.model.paused) return;
+
+        const head = this.model.snake.getHead();
+        const dir = this.model.snake.nextDirection || this.model.snake.direction;
+
+        // Nächste Kopfposition berechnen
+        const nextHead = { x: head.x, y: head.y };
+
+        switch (dir) {
+            case 'up': nextHead.y--; break;
+            case 'down': nextHead.y++; break;
+            case 'left': nextHead.x--; break;
+            case 'right': nextHead.x++; break;
+        }
+
+        // 1. Kollision mit Wänden prüfen
+        if (
+            nextHead.x < 0 ||
+            nextHead.x >= this.model.cols ||
+            nextHead.y < 0 ||
+            nextHead.y >= this.model.rows
+        ) {
+            this.handleGameOver();
+            return;
+        }
+
+        // 2. Kollision mit sich selbst prüfen
+        if (this.model.snake.body.some(part => 
+            part.x === nextHead.x && part.y === nextHead.y)) {
+            this.handleGameOver();
+            return;
+        }
+
+        // 3. Kollision mit Hindernissen prüfen
+        if (this.model.isObstacle(nextHead)) {
+            this.handleGameOver();
+            return;
+        }
+
+        // Sicherer Zug - Schlange bewegen
+        const newHead = this.model.snake.move();
+
+        // 4. Essen gefangen?
+        const foodPos = this.model.food.getPosition();
+        if (newHead.x === foodPos.x && newHead.y === foodPos.y) {
+            this.model.score++;
+
+            if (this.model.score >= 10) {
+                this.handleWin();
+                return;
+            }
+            // Wachsen: nicht schrumpfen
+            this.spawnFood();
+        } else {
+            // Normaler Zug: Schwanz entfernen
+            this.model.snake.shrink();
+        }
+    }
+
+    // Behandelt Game Over
+    handleGameOver() {
+        this.model.gameOver = true;
+        if (!this.model.gameOverTriggered) {
+            this.model.gameOverTriggered = true;
+            if (this.model.onGameOver) {
+                this.model.onGameOver();
+            }
+        }
+    }
+
+    // Behandelt Gewinn
+    handleWin() {
+        this.model.gameOver = true;
+        this.model.gameOverTriggered = true;
+        if (this.model.onWin) {
+            this.model.onWin();
+        }
+    }
+
+    // Richtungsänderung
+    changeDirection(newDir) {
+        this.model.snake.changeDirection(newDir);
     }
 
     bindEvents() {
@@ -36,8 +165,7 @@ export class GameController {
         this.keydownHandler = (e) => {
             if (e.key === 'Escape') {
                 if (this.model.snake && !this.model.gameOver) {
-                    const isPaused = this.model.togglePause();
-                    this.showPauseMenu(isPaused);
+                    this.togglePause();
                 }
                 return;
             }
@@ -52,16 +180,18 @@ export class GameController {
             };
 
             if (dirMap[e.key]) {
-                this.model.changeDirection(dirMap[e.key]);
+                this.changeDirection(dirMap[e.key]);
             }
-
-            // Kein else-if mehr für die Leertaste.
-            // SPACE macht im Spiel nichts mehr.
-
         };
         
         document.addEventListener('keydown', this.keydownHandler);
         this.eventsBound = true;
+    }
+
+    togglePause() {
+        this.model.paused = !this.model.paused;
+        this.showPauseMenu(this.model.paused);
+        return this.model.paused;
     }
 
     showPauseMenu(show) {
@@ -76,7 +206,7 @@ export class GameController {
     }
 
     resume() {
-        this.model.resume();
+        this.model.paused = false;
         this.showPauseMenu(false);
     }
 
@@ -85,8 +215,8 @@ export class GameController {
             clearInterval(this.interval);
             this.interval = null;
         }
-        this.model.resume();
-        this.model.loadLevel(this.currentLevelIndex - 1);
+        this.model.paused = false;
+        this.loadLevel(this.currentLevelIndex - 1);
         if (!this.renderLoopRunning) {
             this.renderLoop();
         }
@@ -100,7 +230,7 @@ export class GameController {
             this.interval = null;
         }
         this.stopRenderLoop();
-        this.model.resume();
+        this.model.paused = false;
         this.showPauseMenu(false);
         if (this.eventsBound && this.keydownHandler) {
             document.removeEventListener('keydown', this.keydownHandler);
@@ -123,8 +253,8 @@ export class GameController {
             this.interval = null;
         }
         this.interval = setInterval(() => {
-            this.model.update();
-        }, this.model.currentSpeed());
+            this.updateGame();
+        }, this.model.speed);
     }
 
     renderLoop() {

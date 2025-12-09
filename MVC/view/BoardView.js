@@ -1,4 +1,3 @@
-// BoardView.js
 import { SnakeView } from './SnakeView.js';
 import { FoodView } from './FoodView.js';
 import { menue as MenuView } from './menue.js';
