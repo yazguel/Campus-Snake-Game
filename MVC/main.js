@@ -9,11 +9,11 @@ window.unlockedMaxLevel = saved ? Math.max(1, parseInt(saved, 10) || 1) : 1;
 const canvas = document.getElementById('gameCanvas');
 const model = new ModelController();
 const view = new View(canvas, model);
-const gameController = new GameController(view, model);
-window.gameController = gameController;
+const controller = new GameController(view, model);
+window.gameController = controller;
 
 // Wird vom Board aufgerufen, wenn ein Level gewonnen wurde
-gameController.onWin = () => {
+controller.onWin = () => {
     // aktuelles Level (Board.currentLevelIndex ist 0-basiert)
     const currentLevelNumber = model.currentLevelIndex + 1;
     const nextLevelNumber = currentLevelNumber + 1;
@@ -31,7 +31,7 @@ gameController.onWin = () => {
     document.getElementById('win-screen').classList.add('active');
 };
 
-gameController.onGameOver = () => {
+controller.onGameOver = () => {
     const finalScoreElement = document.getElementById('final-score');
     if (finalScoreElement) {
         finalScoreElement.textContent = model.score;
@@ -40,7 +40,7 @@ gameController.onGameOver = () => {
     document.getElementById('game-over-screen').classList.add('active');
 };
 
-gameController.start(1);
+controller.start(1);
 
 document.addEventListener('DOMContentLoaded', () => {
     const resumeButton = document.getElementById('resume-button');
@@ -61,20 +61,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (resumeButton) {
         resumeButton.addEventListener('click', () => {
-            gameController.resume();
+            controller.resume();
         });
     }
 
     if (restartButton) {
         restartButton.addEventListener('click', () => {
-            gameController.restart();
+            controller.restart();
             showScreen(document.getElementById('game-screen'));
         });
     }
 
     if (pauseBackToMenuButton) {
         pauseBackToMenuButton.addEventListener('click', () => {
-            gameController.stop();
+            controller.stop();
             const gameContainer = document.getElementById('game-container');
             if (gameContainer) {
                 gameContainer.style.backgroundImage = '';
@@ -85,9 +85,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (pauseBtn) {
         pauseBtn.addEventListener('click', () => {
-            if (gameController.model.snake && !gameController.gameOver) {
-                const isPaused = gameController.togglePause();
-                gameController.showPauseMenu(isPaused);
+            if (controller.model.snake && !controller.gameOver) {
+                const isPaused = controller.togglePause();
+                controller.showPauseMenu(isPaused);
             }
         });
     }
@@ -97,14 +97,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (gameOverRestartButton) {
         gameOverRestartButton.addEventListener('click', () => {
-            gameController.stop();
-            gameController.start(gameController.currentLevelIndex);
+            controller.stop();
+            controller.start(controller.currentLevelIndex);
             showScreen(document.getElementById('game-screen'));
         });
     }
 
     if (gameOverMenuButton) {
-        gameController.stop();
+        controller.stop();
         if (gameOverMenuButton) {
             gameOverMenuButton.addEventListener('click', () => {
                 const gameContainer = document.getElementById('game-container');
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 🟢 Weiter-Button im Win-Screen
+    // Weiter-Button im Win-Screen
     if (winNextButton) {
         winNextButton.addEventListener('click', () => {
             const currentLevelNumber = model.currentLevelIndex + 1;
@@ -126,8 +126,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (nextLevelNumber <= model.maxLevelCount &&
                 nextLevelNumber <= window.unlockedMaxLevel) {
 
-                gameController.stop();
-                gameController.start(nextLevelNumber);
+                controller.stop();
+                controller.start(nextLevelNumber);
                 showScreen(document.getElementById('game-screen'));
             } else {
                 // kein nächstes Level -> zurück zur Level-Auswahl

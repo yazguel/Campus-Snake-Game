@@ -44,3 +44,15 @@ Realisierung des webbasierten Spiels Snake. Das Projekt fokussiert sich auf die 
 * **Meilenstein 4** - Tests & Fehlerbehebung
 * **Meilenstein 5** - Abschluss
 
+## Architektur
+
+0. main.js: Hauptskript der Webseite, bindet Model - View - Controller zusammen
+
+1. View: enthält MenueView, FoodView, SnakeView und kombiniert sie in View.js zum Malen. enthält zusätzlich style.css
+
+2. Controller: 
+    - ModelController: verwaltet Modelklassen zur Spielsteuerung
+    - GameController: referenziert ModelController und enthält GameLoop/Spiellogik
+    - MenueController: verwaltet Menüinterkationen
+
+3. Model: enthält Leveldaten, Level Manager zur Datenextraktion, Food und Snake mit keinen Steuerungsmethoden
