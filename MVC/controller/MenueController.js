@@ -1,24 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Element-Abrufe
-    const mainMenu        = document.getElementById('main-menu');
+    const mainMenu = document.getElementById('main-menu');
     const levelSelectMenu = document.getElementById('level-select-menu');
-    const gameScreen      = document.getElementById('game-screen');
+    const gameScreen = document.getElementById('game-screen');
 
-    const startButton     = document.getElementById('start-button');
-    const backButton      = document.getElementById('back-button');
-    const levelButtons    = document.querySelectorAll('.level-button');
-    
-    const anleitungButton  = document.getElementById('anleitung-button');
-    const creditsButton    = document.getElementById('credits-button');
-    const anleitungScreen  = document.getElementById('anleitung-screen');
-    const creditsScreen    = document.getElementById('credits-screen');
-    const anleitungBack    = document.getElementById('anleitung-back');
-    const creditsBack      = document.getElementById('credits-back');
+    const startButton = document.getElementById('start-button');
+    const backButton = document.getElementById('back-button');
+    const levelButtons = document.querySelectorAll('.level-button');
 
-    const canvas          = document.getElementById('gameCanvas');
+    const anleitungButton = document.getElementById('anleitung-button');
+    const creditsButton = document.getElementById('credits-button');
+    const anleitungScreen = document.getElementById('anleitung-screen');
+    const creditsScreen = document.getElementById('credits-screen');
+    const anleitungBack = document.getElementById('anleitung-back');
+    const creditsBack = document.getElementById('credits-back');
+
+    const canvas = document.getElementById('gameCanvas');
 
     const winScreen = document.getElementById('win-screen');
-    const winBack   = document.getElementById('win-back');
+    const winBack = document.getElementById('win-back');
 
     function showScreen(screenToShow) {
         document.querySelectorAll('.screen').forEach(screen => {

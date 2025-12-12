@@ -14,7 +14,7 @@ export class FoodView {
 
     render() {
         const { ctx, model, cellSize } = this;
-        const foodPos = model.food.getPosition();
+        const foodPos = this.model.food.position;
 
         ctx.drawImage(
             this.foodImage,

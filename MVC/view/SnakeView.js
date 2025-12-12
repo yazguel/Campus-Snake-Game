@@ -160,7 +160,7 @@ export class SnakeView {
 
     render() {
         const { ctx, model, cellSize } = this;
-        const snakeBody = model.snake.body;
+        const snakeBody = this.model.snake.body;
 
         snakeBody.forEach((part, index) => {
             const img = this.getBodyImageForSegment(index, snakeBody);

@@ -1,10 +1,11 @@
 /* Farbvariablen für einfache Anpassung */
 :root {
-    --hsd-rot: #e2001a;
-    --grau: #717171;
+    --hsd-rot: #c91227;
+    --hsd-rot-shadow: #72000da8;
+    --grau: #636363;
     --dunkelgrau: #1c1c1c;
-    --schwarz: #000000;
-    --weiss: #ffffff;
+    --schwarz: #000000b6;
+    --weiss: #f7f7f7;
     --pixel-border: 4px;
     /* Dicke der Pixel-Umrandung */
 }
@@ -36,13 +37,13 @@ body {
 }
 
 #hsd-logo {
-    width: 150px;
+    width: 200px;
     height: auto;
     margin-bottom: 20px;
     /* Um den Pixel-Look zu unterstreichen, falls das Bild nicht nativ pixelig ist */
     image-rendering: pixelated;
     /* leichter Pixel-Schatten */
-    filter: drop-shadow(3px 3px 0 var(--hsd-rot));
+    filter: drop-shadow(3px 3px 0 var(--hsd-rot-shadow));
 }
 
 #main-menu h1 {
@@ -107,6 +108,7 @@ button {
     box-shadow: 0px 5px black, 0px -5px black, 5px 0px black, -5px 0px black, 0px 10px #00000038, 5px 5px #00000038, -5px 5px #00000038, inset 0px 5px #ffffff36;
     transition: background-color 0.1s, box-shadow 0.1s, color 0.1s;
     font-size: 1.2em;
+    line-height: 1.5em;
     min-width: 240px;
     text-transform: uppercase;
 }

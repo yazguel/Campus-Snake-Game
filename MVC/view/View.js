@@ -1,13 +1,13 @@
 import { SnakeView } from './SnakeView.js';
 import { FoodView } from './FoodView.js';
-import { menue as MenuView } from './menue.js';
+import { MenueView } from './MenueView.js';
 
-export class BoardView {
+export class View {
     constructor(canvas, model) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
         this.model = model;
-        this.cellSize = canvas.width / model.cols;
+        this.cellSize = canvas.width / model.boardCols;
 
         // Allgemeiner Callback, der aufgerufen wird, wenn ein Image fertig geladen ist
         this.onAssetLoad = () => this.render();
@@ -18,7 +18,7 @@ export class BoardView {
         // Subviews
         this.snakeView = new SnakeView(this.ctx, model, this.cellSize, this.onAssetLoad);
         this.foodView = new FoodView(this.ctx, model, this.cellSize, this.onAssetLoad);
-        this.menuView = new MenuView(model);
+        this.menueView = new MenueView(model);
 
         // Level-Change-Listener aus dem Model
         model.onLevelChange = (assetPath) => this.loadBackground(assetPath);
@@ -48,12 +48,12 @@ export class BoardView {
         const { ctx, model, cellSize } = this;
 
         // HUD / Score etc.
-        this.menuView.render();
+        this.menueView.render();
 
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
         // Noch keine Schlange -> nichts rendern (Spiel nicht gestartet)
-        if (!model.snake) {
+        if (!this.model.snake) {
             return;
         }
 

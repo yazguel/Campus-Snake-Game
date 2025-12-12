@@ -1,50 +1,55 @@
 <!DOCTYPE html>
 <html lang="de">
-    <head>
-        <meta charset="UTF-8" />
-        <title>HSD Campus Snake</title>
-        <!-- schriftart -->
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
-        <!-- Pause Button  -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-        <link rel="stylesheet" href="./view/style.css">
-        <link href="./assets/titelbild/HSD_Snake_Logo.png" rel="icon" type="icon">
-        <style>
-            /* canvas { 
+
+<head>
+    <meta charset="UTF-8" />
+    <title>HSD Campus Snake</title>
+    <!-- schriftart -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+    <!-- Pause Button  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./view/style.css">
+    <link href="./assets/titelbild/HSD_Snake_Logo.png" rel="icon" type="icon">
+    <style>
+        /* canvas { 
                 background: #222; 
                 display: block; 
                 margin: 20px auto; 
                 border: 2px solid #fff; 
             } */
-            html{
-                overflow: hidden;
-            }
-        </style>
-    </head>
-    <body>
-        <div id="game-container">
-            <div id="main-menu" class="screen active ">
-                <img id="hsd-logo" src="./assets/titelbild/hsdlogo_pixel.png" alt="HSD Logo">
-                <h1>Campus Snake</h1>
-                <button id="start-button"><span class="play-icon">&#9654;</span> Start</button>
-                <button id="anleitung-button" class="menu-sub-button">Anleitung</button>
-                <button id="credits-button" class="menu-sub-button">Credits</button>
-                <button id="reset-progress">Fortschritt zurücksetzen</button>
-            </div>
+        html {
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="game-container">
+        <div id="main-menu" class="screen active ">
+            <img id="hsd-logo" src="./assets/titelbild/hsdlogo_pixel.png" alt="HSD Logo">
+            <h1>Campus Snake</h1>
+            <button id="start-button"><span class="play-icon">&#9654;</span> Start</button>
+            <button id="anleitung-button" class="menu-sub-button">Anleitung</button>
+            <button id="credits-button" class="menu-sub-button">Credits</button>
+        </div>
         <div id="anleitung-screen" class="screen">
             <div class="anleitung-box">
                 <h2>Anleitung</h2>
-                    <p>
-                        Steuere die Schlange mit den Tasten
-                        <span class="highlight-white">W, S, A, D</span> <br>oder den Pfeiltasten.
-                    </p>
-                    <p>Sammle <span class="highlight-white">10 Credits</span>, um das Level zu bestehen und zum nächsten Level aufzusteigen.</p>
+                <p>
+                    Steuere die Schlange mit den Tasten
+                    <span class="highlight-white">W, S, A, D</span> <br>oder den <span class="highlight-white">Pfeiltasten</span>.
+                </p>
+                <p>Sammle <span class="highlight-white">10 Credits</span>, um das Level zu bestehen und zum nächsten
+                    Level aufzusteigen.</p>
                 <button id="anleitung-back" class="back-button">zurück zum Menü</button>
             </div>
         </div>
 
         <div id="credits-screen" class="screen">
-           <div class="credits-box">
+            <div class="credits-box">
                 <h2>Credits</h2>
                 <p class="credits-list">
                     Levin Borgmeier<br>
@@ -63,13 +68,14 @@
             <button class="level-button" data-level="1">Level 1</button>
             <button class="level-button" data-level="2">Level 2</button>
             <button class="level-button" data-level="3">Level 3</button>
+            <button id="reset-progress" class="back-button">Fortschritt zurücksetzen</button>
             <button id="back-button" class="back-button">zurück zum Menü</button>
         </div>
 
         <div id="win-screen" class="screen">
             <h2>Gewonnen!</h2>
             <p>Du hast 10 CREDITS gesammelt </p>
-            <button id="win-next-level">Weiter zum nächsten Level</button>
+            <button id="win-next-level">Zum nächsten Level</button>
             <button id="win-back" class="back-button">Zurück zum Menü</button>
         </div>
 
@@ -79,13 +85,13 @@
             <button id="game-over-restart-button">Neustart</button>
             <button id="game-over-menu-button" class="back-button">Zurück zum Menü</button>
         </div>
-            
+
         <div id="game-screen" class="screen">
             <button id="pause-btn" class="pixel-pause-btn">
                 <i class="fa-sharp fa-solid fa-pause"></i>
             </button>
             <div id="scoreDisplay" class="pixel-credits-badge">CREDITS: 0</div>
-                <canvas id="gameCanvas" width="800" height="800"></canvas>
+            <canvas id="gameCanvas" width="800" height="800"></canvas>
         </div>
 
         <div id="pause-menu" class="screen">
@@ -96,6 +102,7 @@
         </div>
 
         <script type="module" src="main.js"></script>
-        <script type="module" src="./controller/MenüController.js"></script>
-    </body>
+        <script type="module" src="./controller/MenueController.js"></script>
+</body>
+
 </html>

@@ -1,4 +1,4 @@
-export class menue {
+export class MenueView {
     constructor(model) {
         this.model = model;
         this.scoreElement = document.getElementById("scoreDisplay");

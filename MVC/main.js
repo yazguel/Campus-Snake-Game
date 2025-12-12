@@ -1,21 +1,19 @@
-import { BoardView } from './view/BoardView.js';
-import { MainController } from './controller/MainController.js';
+import { View } from './view/View.js';
 import { GameController } from './controller/GameController.js';
-import { Board } from './model/Board.js';
+import { ModelController } from './controller/ModelController.js';
 
 //Freigeschaltete Level laden oder auf 1 setzen
 const saved = localStorage.getItem('unlockedMaxLevel');
 window.unlockedMaxLevel = saved ? Math.max(1, parseInt(saved, 10) || 1) : 1;
 
 const canvas = document.getElementById('gameCanvas');
-const model = new Board();
-const view = new BoardView(canvas, model);
-const controller = new MainController(model, view);
-const gameController = controller.gameController;
+const model = new ModelController();
+const view = new View(canvas, model);
+const gameController = new GameController(view, model);
 window.gameController = gameController;
 
 // Wird vom Board aufgerufen, wenn ein Level gewonnen wurde
-model.onWin = () => {
+gameController.onWin = () => {
     // aktuelles Level (Board.currentLevelIndex ist 0-basiert)
     const currentLevelNumber = model.currentLevelIndex + 1;
     const nextLevelNumber = currentLevelNumber + 1;
@@ -33,7 +31,7 @@ model.onWin = () => {
     document.getElementById('win-screen').classList.add('active');
 };
 
-model.onGameOver = () => {
+gameController.onGameOver = () => {
     const finalScoreElement = document.getElementById('final-score');
     if (finalScoreElement) {
         finalScoreElement.textContent = model.score;
@@ -42,7 +40,7 @@ model.onGameOver = () => {
     document.getElementById('game-over-screen').classList.add('active');
 };
 
-controller.start();
+gameController.start(1);
 
 document.addEventListener('DOMContentLoaded', () => {
     const resumeButton = document.getElementById('resume-button');
@@ -85,10 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-   if (pauseBtn) {
+    if (pauseBtn) {
         pauseBtn.addEventListener('click', () => {
-            if (gameController.model.snake && !gameController.model.gameOver) {
-                const isPaused = gameController.model.togglePause();
+            if (gameController.model.snake && !gameController.gameOver) {
+                const isPaused = gameController.togglePause();
                 gameController.showPauseMenu(isPaused);
             }
         });

@@ -19,6 +19,7 @@ export class Snake {
         return this.body[0];
     }
 
+/**
     changeDirection(newDir) {
         const opposites = {
             'up': 'down',
@@ -61,4 +62,5 @@ export class Snake {
     isOnSnake(pos) {
         return this.body.some(part => part.x === pos.x && part.y === pos.y);
     }
+        */
 }
