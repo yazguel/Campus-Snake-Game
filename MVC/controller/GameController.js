@@ -19,6 +19,10 @@ export class GameController {
         this.eventsBound = false;
         this.renderLoopRunning = false;
         this.animationFrameId = null;
+
+        // Eingabe-Queue für schnelle Richtungsänderungen
+        this.inputQueue = [];
+        this.maxQueueSize = 2;
     }
 
     start(levelIndex) {
@@ -31,6 +35,7 @@ export class GameController {
         if (!this.eventsBound) {
             this.bindEvents();
         }
+        this.inputQueue = [];
         this.loadLevel(levelIndex - 1);
         this.view.render();
         this.gameLoop();
@@ -50,6 +55,7 @@ export class GameController {
         this.paused = false;
         this.gameOverTriggered = false;
         this.model.score = 0;
+        this.inputQueue = [];
 
         const startLength = 3;
         this.model.createNewSnake(this.model.initialSnakeX, this.model.initialSnakeY, startLength);
@@ -60,6 +66,11 @@ export class GameController {
     // Aktualisiert den Spielzustand pro Tick
     updateGame() {
         if (this.gameOver || this.paused) return;
+
+        if (this.inputQueue.length > 0) {
+            const nextDir = this.inputQueue.shift();
+            this.model.changeDirection(nextDir);
+        }
 
         const head = this.model.snake.getHead();
         const dir = this.model.snake.nextDirection || this.model.snake.direction;
@@ -140,9 +151,17 @@ export class GameController {
 
     // Richtungsänderung
     changeDirection(newDir) {
-        this.model.changeDirection(newDir);
-    }
+        let currentDir;
+        if (this.inputQueue.length > 0) {
+            currentDir = this.inputQueue[this.inputQueue.length - 1];
+        } else {
+            currentDir = this.model.snake.nextDirection || this.model.snake.direction;
+        }
 
+        if (this.inputQueue.length < this.maxQueueSize && (this.inputQueue.length === 0 || this.inputQueue[this.inputQueue.length - 1] !== newDir)) {
+            this.inputQueue.push(newDir);
+        }
+    }
     bindEvents() {
         if (this.eventsBound) return;
         
