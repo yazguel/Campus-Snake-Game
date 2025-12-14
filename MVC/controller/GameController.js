@@ -1,8 +1,10 @@
 import { ModelController } from "./ModelController.js";
+import { SoundManager } from './SoundManager.js';
+
 
 export class GameController {
 
-    constructor(view, model) {
+    constructor(view, model,  soundManager) {
         this.model = model;
 
         this.onWin = null;
@@ -23,6 +25,9 @@ export class GameController {
         // Eingabe-Queue für schnelle Richtungsänderungen
         this.inputQueue = [];
         this.maxQueueSize = 2;
+
+        //Sound
+        this.soundManager = soundManager;
     }
 
     start(levelIndex) {
@@ -116,6 +121,7 @@ export class GameController {
         const foodPos = this.model.food.position;
         if (newHead.x === foodPos.x && newHead.y === foodPos.y) {
             this.model.score++;
+            this.soundManager.play('eat');
 
             if (this.model.score >= 10) {
                 this.handleWin();
@@ -134,6 +140,7 @@ export class GameController {
         this.gameOver = true;
         if (!this.gameOverTriggered) {
             this.gameOverTriggered = true;
+            this.soundManager.play('lose');
             if (this.onGameOver) {
                 this.onGameOver();
             }
@@ -144,6 +151,7 @@ export class GameController {
     handleWin() {
         this.gameOver = true;
         this.gameOverTriggered = true;
+        this.soundManager.play('win');
         if (this.onWin) {
             this.onWin();
         }

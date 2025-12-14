@@ -1,6 +1,7 @@
 import { View } from './view/View.js';
 import { GameController } from './controller/GameController.js';
 import { ModelController } from './controller/ModelController.js';
+import { SoundManager } from './controller/SoundManager.js';
 
 //Freigeschaltete Level laden oder auf 1 setzen
 const saved = localStorage.getItem('unlockedMaxLevel');
@@ -9,7 +10,8 @@ window.unlockedMaxLevel = saved ? Math.max(1, parseInt(saved, 10) || 1) : 1;
 const canvas = document.getElementById('gameCanvas');
 const model = new ModelController();
 const view = new View(canvas, model);
-const controller = new GameController(view, model);
+const soundManager = new SoundManager(); 
+const controller = new GameController(view, model, soundManager); 
 window.gameController = controller;
 
 // Wird vom Board aufgerufen, wenn ein Level gewonnen wurde
