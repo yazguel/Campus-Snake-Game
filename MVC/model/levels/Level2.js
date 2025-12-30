@@ -25,5 +25,5 @@ export const Level2 = {
     initialSnakeY: 4,
     background: 'gebäude_2.jpg',
     key: 'level2',
-    speed: 140
+    speed: 160
 };  
