@@ -1,7 +1,7 @@
-import { View } from './view/View.js';
-import { GameController } from './controller/GameController.js';
-import { ModelController } from './controller/ModelController.js';
-import { SoundManager } from './controller/SoundManager.js';
+import { View } from '../view/View.js';
+import { GameController } from './GameController.js';
+import { ModelController } from './ModelController.js';
+import { SoundManager } from './SoundManager.js';
 
 //Freigeschaltete Level laden oder auf 1 setzen
 const saved = localStorage.getItem('unlockedMaxLevel');

@@ -40,7 +40,8 @@
                 <h2>Anleitung</h2>
                 <p>
                     Steuere die Schlange mit den Tasten
-                    <span class="highlight-white">W, S, A, D</span> <br>oder den <span class="highlight-white">Pfeiltasten</span>.
+                    <span class="highlight-white">W, S, A, D</span> <br>oder den <span
+                        class="highlight-white">Pfeiltasten</span>.
                 </p>
                 <p>Sammle <span class="highlight-white">10 Credits</span>, um das Level zu bestehen und zum nächsten
                     Level aufzusteigen.</p>
@@ -58,6 +59,10 @@
                     Felix Nienhaus<br>
                     Nils Keller<br>
                     Anh Nguyen
+                </p>
+                <p class="credits-list">
+                    Musik: <br>
+                    Stardew Valley - Winter (Ancient)
                 </p>
                 <button id="credits-back" class="back-button">zurück zum Menü</button>
             </div>
@@ -101,8 +106,13 @@
             <button id="pause-back-to-menu-button">Zur Startseite</button>
         </div>
 
-        <script type="module" src="main.js"></script>
+        <script type="module" src="./controller/mainController.js"></script>
         <script type="module" src="./controller/MenueController.js"></script>
+
+        <audio controls autoplay style="display:none" loop>
+            <source src="./assets/musik.mp3" type="audio/mp3">
+            Your browser does not support the audio element.
+        </audio>
 </body>
 
 </html>

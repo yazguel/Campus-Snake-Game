@@ -18,49 +18,4 @@ export class Snake {
     getHead() {
         return this.body[0];
     }
-
-/**
-    changeDirection(newDir) {
-        const opposites = {
-            'up': 'down',
-            'down': 'up',
-            'left': 'right',
-            'right': 'left'
-        };
-
-        if (opposites[newDir] !== this.direction) {
-            this.nextDirection = newDir;
-        }
-    }
-
-    // Bewegt die Schlange um einen Schritt
-    move() {
-        this.direction = this.nextDirection;
-
-        const head = { ...this.getHead() };
-
-        // Berechnung der neuen Kopfposition
-        switch (this.direction) {
-            case 'up': head.y--; break;
-            case 'down': head.y++; break;
-            case 'left': head.x--; break;
-            case 'right': head.x++; break;
-        }
-
-        // Neuen Kopf hinzufügen
-        this.body.unshift(head);
-
-        return head;
-    }
-
-    // Entfernt letzts Segment
-    shrink() {
-        this.body.pop();
-    }
-
-    // Prüft, ob Position von der Schlange besetzt ist
-    isOnSnake(pos) {
-        return this.body.some(part => part.x === pos.x && part.y === pos.y);
-    }
-        */
 }
