@@ -278,3 +278,31 @@ button:active {
     cursor: not-allowed;
 }
 
+/* Sound-Button oben rechts im Hauptmenü */
+#main-menu .pixel-sound-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+
+    background: var(--schwarz);
+    color: var(--hsd-rot);
+
+    padding: 8px;
+    border: 3px solid var(--hsd-rot);
+    box-shadow: 4px 4px 0 var(--schwarz);
+
+    font-size: 20px;
+    cursor: pointer;
+    min-width: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#main-menu .pixel-sound-btn:hover {
+    background: var(--hsd-rot);
+    color: var(--schwarz);
+}
+
+

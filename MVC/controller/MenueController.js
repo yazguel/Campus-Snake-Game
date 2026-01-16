@@ -4,6 +4,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const levelSelectMenu = document.getElementById('level-select-menu');
     const gameScreen = document.getElementById('game-screen');
 
+    const music = document.getElementById('bg-music');
+    const soundBtn = document.getElementById('sound-toggle');
+    const icon = soundBtn.querySelector('i');
+
     const startButton = document.getElementById('start-button');
     const backButton = document.getElementById('back-button');
     const levelButtons = document.querySelectorAll('.level-button');
@@ -128,4 +132,25 @@ Spiele zuerst Level ${selectedLevel - 1}.`);
 
     // initial einmal setzen
     updateLevelButtons();
+
+    // --- Hintergrundmusik Steuerung ---
+    let isPlaying = false;
+
+    // angenehme Standardlautstärke
+    music.volume = 0.2;
+
+    soundBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+            music.play().catch(() => {
+                console.log('Musik darf erst nach User-Interaktion starten');
+            });
+            icon.className = 'fa-solid fa-volume-high';
+        } else {
+            music.pause();
+            icon.className = 'fa-solid fa-volume-xmark';
+        }
+        isPlaying = !isPlaying;
+    });
 });
+
+
