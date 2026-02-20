@@ -6,7 +6,7 @@ export class FoodView {
         this.onAssetLoad = onAssetLoad;
 
         this.foodImage = new Image();
-        this.foodImage.src = 'assets/snake/snake-futter.png';
+        this.foodImage.src = './MVC/assets/snake/snake-futter.png';
         this.foodImage.onload = () => {
             this.onAssetLoad && this.onAssetLoad();
         };

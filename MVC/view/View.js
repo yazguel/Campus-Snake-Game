@@ -29,9 +29,9 @@ export class View {
 
     loadBackground(assetNameOrPath) {
     // wenn schon mit 'assets/' beginnt, nicht noch einmal davor hängen
-    const assetPath = assetNameOrPath.startsWith('assets/')
+    const assetPath = assetNameOrPath.startsWith('./MVC/assets/')
         ? assetNameOrPath
-        : `assets/${assetNameOrPath}`;
+        : `./MVC/assets/${assetNameOrPath}`;
 
     if (this.backgroundImage.src.endsWith(assetPath)) {
         return;

@@ -7,49 +7,49 @@ export class SnakeView {
 
         // Köpfe
         this.snakeHeadRight = new Image();
-        this.snakeHeadRight.src = 'assets/snake/Snake-Head-rechts.png';
+        this.snakeHeadRight.src = './MVC/assets/snake/Snake-Head-rechts.png';
 
         this.snakeHeadLeft = new Image();
-        this.snakeHeadLeft.src = 'assets/snake/Snake-Head-links.png';
+        this.snakeHeadLeft.src = './MVC/assets/snake/Snake-Head-links.png';
 
         this.snakeHeadUp = new Image();
-        this.snakeHeadUp.src = 'assets/snake/Snake-Head-Up.png';
+        this.snakeHeadUp.src = './MVC/assets/snake/Snake-Head-Up.png';
 
         this.snakeHeadDown = new Image();
-        this.snakeHeadDown.src = 'assets/snake/Snake-Head-down.png';
+        this.snakeHeadDown.src = './MVC/assets/snake/Snake-Head-down.png';
 
         // Gerade Körperteile
         this.bodyHorizontal = new Image();
-        this.bodyHorizontal.src = 'assets/snake/Snake-Body-horizontal.png';
+        this.bodyHorizontal.src = './MVC/assets/snake/Snake-Body-horizontal.png';
 
         this.bodyVertical = new Image();
-        this.bodyVertical.src = 'assets/snake/Snake-Body-vertikal.png';
+        this.bodyVertical.src = './MVC/assets/snake/Snake-Body-vertikal.png';
 
         // Knicke
         this.bodyKnickTopLeft = new Image();
-        this.bodyKnickTopLeft.src = 'assets/snake/Snake-Body-Knick-top-links.png';
+        this.bodyKnickTopLeft.src = './MVC/assets/snake/Snake-Body-Knick-top-links.png';
 
         this.bodyKnickTopRight = new Image();
-        this.bodyKnickTopRight.src = 'assets/snake/Snake-Body-Knick-top-rechts.png';
+        this.bodyKnickTopRight.src = './MVC/assets/snake/Snake-Body-Knick-top-rechts.png';
 
         this.bodyKnickBottomLeft = new Image();
-        this.bodyKnickBottomLeft.src = 'assets/snake/Snake-Body-Knick-bottom-links.png';
+        this.bodyKnickBottomLeft.src = './MVC/assets/snake/Snake-Body-Knick-bottom-links.png';
 
         this.bodyKnickBottomRight = new Image();
-        this.bodyKnickBottomRight.src = 'assets/snake/Snake-Body-Knick-bottom-rechts.png';
+        this.bodyKnickBottomRight.src = './MVC/assets/snake/Snake-Body-Knick-bottom-rechts.png';
 
         // Tail
         this.tailUp = new Image();
-        this.tailUp.src = 'assets/snake/Snake-Body-Tail-down.png';
+        this.tailUp.src = './MVC/assets/snake/Snake-Body-Tail-down.png';
 
         this.tailDown = new Image();
-        this.tailDown.src = 'assets/snake/Snake-Body-Tail-up.png';
+        this.tailDown.src = './MVC/assets/snake/Snake-Body-Tail-up.png';
 
         this.tailLeft = new Image();
-        this.tailLeft.src = 'assets/snake/Snake-Body-Tail-links.png';
+        this.tailLeft.src = './MVC/assets/snake/Snake-Body-Tail-links.png';
 
         this.tailRight = new Image();
-        this.tailRight.src = 'assets/snake/Snake-Body-Tail-rechts.png';
+        this.tailRight.src = './MVC/assets/snake/Snake-Body-Tail-rechts.png';
 
         // alle Images triggern Render nach dem Laden
         const onLoad = () => this.onAssetLoad && this.onAssetLoad();
