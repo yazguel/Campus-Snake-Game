@@ -11,8 +11,8 @@
     <!-- Pause Button  -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="./view/style.css">
-    <link href="./assets/titelbild/HSD_Snake_Logo.png" rel="icon" type="icon">
+    <!-- <link rel="stylesheet" href="./view/style.css"> -->
+    <link rel="stylesheet" href="./MVC/view/style.css"> 
     <style>
         /* canvas { 
                 background: #222; 
@@ -35,10 +35,10 @@
             </button>
             <!-- Hintergrundmusik -->
             <audio id="bg-music" loop>
-                <source src="./assets/musik.mp3" type="audio/mp3">
+                <source src="./MVC/assets/musik.mp3" type="audio/mp3">
                 Your browser does not support the audio element.
             </audio>
-            <img id="hsd-logo" src="./assets/titelbild/hsdlogo_pixel.png" alt="HSD Logo">
+            <img id="hsd-logo" src="./MVC/assets/titelbild/hsdlogo_pixel.png" alt="HSD Logo">
             <h1>Campus Snake</h1>
             <button id="start-button"><span class="play-icon">&#9654;</span> Start</button>
             <button id="anleitung-button" class="menu-sub-button">Anleitung</button>
@@ -115,8 +115,10 @@
             <button id="pause-back-to-menu-button">Zur Startseite</button>
         </div>
 
-        <script type="module" src="./controller/Controller.js"></script>
-        <script type="module" src="./controller/MenueController.js"></script>
+        <!-- <script type="module" src="./controller/Controller.js"></script>
+        <script type="module" src="./controller/MenueController.js"></script> -->
+        <script type="module" src="./MVC/controller/Controller.js"></script>
+        <script type="module" src="./MVC/controller/MenueController.js"></script>
 </body>
 
 </html>
